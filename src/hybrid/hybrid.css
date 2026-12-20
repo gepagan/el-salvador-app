@@ -1,0 +1,1090 @@
+/* Hybrid Sky Passbook — Passbook 2.0 + Light El Salvador Sky Paper + Daylight Chronograph + Thumb Scrubber + Single + FAB */
+
+html,
+body {
+  background-color: #e6effa;
+}
+
+.hy-root {
+  --hy-canvas: #f2f7fd;
+  --hy-paper: #ffffff;
+  --hy-sky-wash: #e8f1fc;
+  --hy-ink: #142542;
+  --hy-ink-2: #4b5f7d;
+  --hy-ink-3: #8093af;
+  --hy-hairline: rgba(20, 37, 66, 0.1);
+  --hy-sv-blue: #2a66b8;
+  --hy-sv-blue-soft: rgba(42, 102, 184, 0.1);
+  --hy-sv-navy: #1b3664;
+  --hy-ember: #c45c3e;
+  --hy-seaglass: #297c79;
+  --hy-gold: #c97a16;
+  --hy-danger: #c63f36;
+
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--hy-canvas);
+  color: var(--hy-ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(106px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(20, 37, 66, 0.07);
+}
+
+.hy-root .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimalist Airy Header */
+.hy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 12px;
+}
+
+.hy-header-left {
+  min-width: 0;
+}
+
+.hy-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Subtle minimalist El Salvador tri-band nod */
+.hy-flag-mark {
+  display: inline-flex;
+  flex-direction: column;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(20, 37, 66, 0.14);
+  flex-shrink: 0;
+}
+.hy-flag-mark span {
+  flex: 1;
+}
+.hy-flag-mark span:nth-child(1),
+.hy-flag-mark span:nth-child(3) {
+  background: #4e89d8;
+}
+.hy-flag-mark span:nth-child(2) {
+  background: #ffffff;
+}
+
+.hy-brand {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--hy-ink);
+}
+
+.hy-sub {
+  font-size: 11.5px;
+  color: var(--hy-ink-3);
+  margin-top: 2px;
+}
+
+.hy-sos-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(198, 63, 54, 0.25);
+  background: rgba(198, 63, 54, 0.08);
+  color: var(--hy-danger);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-shrink: 0;
+  transition: transform 0.12s ease;
+}
+.hy-sos-pill:active {
+  transform: scale(0.95);
+}
+
+.hy-main {
+  padding: 2px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Tactile Stacked Leg Passes */
+.hy-leg-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.hy-leg-card {
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 13px 15px 15px;
+  text-align: left;
+  color: #ffffff;
+  cursor: pointer;
+  touch-action: manipulation;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(20, 37, 66, 0.14);
+  transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.18s ease;
+}
+
+.hy-leg-card + .hy-leg-card {
+  margin-top: -12px;
+}
+
+.hy-leg-card.tone-p1 {
+  background: linear-gradient(135deg, #2d5ea6 0%, #4b82cf 100%);
+  z-index: 1;
+}
+.hy-leg-card.tone-p2 {
+  background: linear-gradient(135deg, #a8482f 0%, #d46f4d 100%);
+  z-index: 2;
+}
+.hy-leg-card.tone-p3 {
+  background: linear-gradient(135deg, #216667 0%, #3a9290 100%);
+  z-index: 3;
+}
+
+.hy-leg-card:not(.active) {
+  opacity: 0.84;
+  padding-bottom: 18px;
+}
+
+.hy-leg-card.active {
+  opacity: 1;
+  z-index: 5;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(20, 37, 66, 0.22);
+}
+
+.hy-leg-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  margin-bottom: 5px;
+}
+
+.hy-leg-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hy-leg-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hy-leg-sub {
+  font-size: 11.5px;
+  opacity: 0.88;
+  margin-top: 2px;
+}
+
+.hy-leg-progress {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+/* Daylight Chronograph Card (Airy Sky-Paper Style) */
+.hy-sun-card {
+  background: var(--hy-paper);
+  border: 1px solid var(--hy-hairline);
+  border-radius: 14px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(20, 37, 66, 0.04);
+}
+
+.hy-sun-card.tone-golden {
+  border-color: rgba(201, 122, 22, 0.35);
+  background: linear-gradient(180deg, #fffaf2 0%, #ffffff 100%);
+}
+.hy-sun-card.tone-dark {
+  border-color: rgba(198, 63, 54, 0.35);
+  background: linear-gradient(180deg, #fff5f4 0%, #ffffff 100%);
+}
+
+.hy-sun-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hy-sun-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hy-sv-blue);
+}
+.hy-sun-card.tone-golden .hy-sun-status {
+  color: var(--hy-gold);
+}
+.hy-sun-card.tone-dark .hy-sun-status {
+  color: var(--hy-danger);
+}
+
+.hy-mode-switch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--hy-sky-wash);
+  border: 1px solid var(--hy-hairline);
+}
+.hy-mode-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--hy-ink-2);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hy-mode-switch button.active {
+  background: var(--hy-paper);
+  color: var(--hy-ink);
+  box-shadow: 0 1px 3px rgba(20, 37, 66, 0.1);
+}
+
+.hy-sun-bar {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--hy-sky-wash);
+  overflow: hidden;
+}
+
+.hy-sun-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5d97e2 0%, #e09c3c 82%, #d4653f 100%);
+  transition: width 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hy-sun-golden-zone {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 15%;
+  height: 100%;
+  background: rgba(224, 156, 60, 0.25);
+  border-left: 1px dashed rgba(201, 122, 22, 0.55);
+}
+
+.hy-sun-times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--hy-ink-3);
+}
+.hy-sun-now {
+  color: var(--hy-ink);
+  font-weight: 700;
+}
+
+.hy-sim-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hy-sim-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hy-ink-3);
+  white-space: nowrap;
+}
+
+.hy-sim-range {
+  flex: 1;
+  accent-color: var(--hy-sv-blue);
+  height: 4px;
+  cursor: pointer;
+}
+
+/* Day Pass Deck */
+.hy-day-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.hy-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.hy-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hy-ink-2);
+}
+
+.hy-section-hint {
+  font-size: 11px;
+  color: var(--hy-ink-3);
+}
+
+.hy-pass-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hy-day-pass {
+  width: 100%;
+  border: 1px solid var(--hy-hairline);
+  background: var(--hy-paper);
+  border-radius: 15px;
+  padding: 0;
+  text-align: left;
+  color: var(--hy-ink);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 10px rgba(20, 37, 66, 0.04);
+  transition: transform 0.14s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.hy-day-pass:active {
+  transform: scale(0.985);
+}
+
+.hy-day-pass.selected {
+  border-color: rgba(42, 102, 184, 0.45);
+  box-shadow: 0 6px 20px rgba(42, 102, 184, 0.12);
+}
+
+.hy-pass-stripe {
+  width: 4px;
+  flex-shrink: 0;
+}
+.hy-day-pass.tone-p1 .hy-pass-stripe { background: var(--hy-sv-blue); }
+.hy-day-pass.tone-p2 .hy-pass-stripe { background: var(--hy-ember); }
+.hy-day-pass.tone-p3 .hy-pass-stripe { background: var(--hy-seaglass); }
+
+/* Oversized Japanese-Minimalist Day Numeral Watermark */
+.hy-pass-watermark {
+  position: absolute;
+  right: 12px;
+  top: 4px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: rgba(42, 102, 184, 0.06);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hy-pass-inner {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  z-index: 1;
+}
+
+.hy-pass-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hy-pass-day {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--hy-ink-3);
+}
+.hy-day-pass.selected .hy-pass-day {
+  color: var(--hy-sv-blue);
+}
+
+.hy-pass-sunset {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--hy-ink-2);
+}
+
+.hy-pass-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--hy-ink);
+  padding-right: 36px;
+}
+
+.hy-pass-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--hy-ink-2);
+  margin-top: 2px;
+}
+
+.hy-pass-place {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hy-pass-count {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--hy-sv-blue);
+  white-space: nowrap;
+}
+
+/* Single + FAB (Gracefully positioned above the Bottom Date Scrubber) */
+.hy-fab-container {
+  position: fixed;
+  right: max(16px, calc(50% - 224px));
+  bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.hy-fab-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.hy-fab-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--hy-hairline);
+  background: var(--hy-paper);
+  color: var(--hy-ink);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(20, 37, 66, 0.14);
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+.hy-fab-item.primary {
+  background: var(--hy-sv-blue);
+  color: #ffffff;
+  border-color: var(--hy-sv-blue);
+}
+.hy-fab-item:active {
+  transform: scale(0.96);
+}
+
+.hy-fab-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--hy-sv-navy);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(20, 37, 66, 0.28);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.15s ease;
+}
+.hy-fab-btn:active {
+  transform: scale(0.93);
+}
+.hy-fab-btn.open {
+  background: var(--hy-ember);
+}
+
+/* One-Handed Bottom Thumb Date Scrubber (Frosted Sky-Paper Glass) */
+.hy-dial-dock {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  background: rgba(242, 247, 253, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--hy-hairline);
+  padding: 5px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+}
+
+.hy-dial-pointer {
+  width: 0;
+  height: 0;
+  margin: 0 auto 3px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--hy-sv-blue);
+}
+
+.hy-dial-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 2px 16px 3px;
+  -webkit-overflow-scrolling: touch;
+}
+.hy-dial-track::-webkit-scrollbar {
+  display: none;
+}
+
+.hy-dial-tick {
+  flex: 0 0 50px;
+  scroll-snap-align: center;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--hy-ink-3);
+  border-radius: 10px;
+  padding: 5px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.15s ease, color 0.15s ease;
+}
+
+.hy-dial-tick.active {
+  background: var(--hy-paper);
+  border-color: rgba(42, 102, 184, 0.32);
+  color: var(--hy-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(20, 37, 66, 0.08);
+}
+
+.hy-dial-dow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hy-dial-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hy-dial-notch {
+  width: 14px;
+  height: 2.5px;
+  border-radius: 999px;
+  margin-top: 2px;
+  opacity: 0.45;
+}
+.hy-dial-tick.tone-p1 .hy-dial-notch { background: var(--hy-sv-blue); }
+.hy-dial-tick.tone-p2 .hy-dial-notch { background: var(--hy-ember); }
+.hy-dial-tick.tone-p3 .hy-dial-notch { background: var(--hy-seaglass); }
+.hy-dial-tick.active .hy-dial-notch {
+  width: 20px;
+  opacity: 1;
+}
+
+/* ==================== FULL-SCREEN FOCUS SHEET (PORTALED ABOVE ALL) ==================== */
+.hy-focus-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.hy-focus-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 29, 52, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.hy-focus-sheet {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 480px;
+  height: 94dvh;
+  background: #f2f7fd;
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -14px 40px rgba(15, 29, 52, 0.25);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #142542;
+}
+
+.hy-focus-band {
+  padding: 10px 18px 16px;
+  color: #ffffff;
+  touch-action: none;
+  flex-shrink: 0;
+}
+.hy-focus-sheet.tone-p1 .hy-focus-band {
+  background: linear-gradient(135deg, #2d5ea6 0%, #4b82cf 100%);
+}
+.hy-focus-sheet.tone-p2 .hy-focus-band {
+  background: linear-gradient(135deg, #a8482f 0%, #d46f4d 100%);
+}
+.hy-focus-sheet.tone-p3 .hy-focus-band {
+  background: linear-gradient(135deg, #216667 0%, #3a9290 100%);
+}
+
+.hy-focus-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  margin: 0 auto 10px;
+}
+
+.hy-focus-band-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hy-focus-k {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.hy-focus-band-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hy-band-nav,
+.hy-band-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hy-band-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.hy-focus-title {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hy-focus-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+/* Segmented Control */
+.hy-seg-wrap {
+  padding: 10px 16px;
+  background: #f2f7fd;
+  border-bottom: 1px solid rgba(20, 37, 66, 0.09);
+  flex-shrink: 0;
+}
+
+.hy-seg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 3px;
+  border-radius: 11px;
+  background: #e4eefb;
+}
+
+.hy-seg-btn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 7px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #4b5f7d;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hy-seg-btn.active {
+  color: #142542;
+}
+
+.hy-seg-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(20, 37, 66, 0.12);
+}
+
+.hy-seg-lbl {
+  position: relative;
+  z-index: 1;
+}
+
+/* Focus Body */
+.hy-focus-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+.hy-stops-list,
+.hy-drive-pane,
+.hy-notes-pane,
+.hy-planb-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hy-body-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hy-body-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #4b5f7d;
+}
+
+.hy-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(20, 37, 66, 0.14);
+  background: #ffffff;
+  color: #142542;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hy-stop-card,
+.hy-drive-card {
+  background: #ffffff;
+  border: 1px solid rgba(20, 37, 66, 0.09);
+  border-radius: 14px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hy-stop-card.done {
+  opacity: 0.68;
+}
+
+.hy-stop-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hy-chk {
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(20, 37, 66, 0.25);
+  background: transparent;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+.hy-chk.checked {
+  background: #2a66b8;
+  border-color: #2a66b8;
+}
+
+.hy-stop-time {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #2a66b8;
+}
+
+.hy-edit-icon {
+  margin-left: auto;
+  border: 0;
+  background: #f2f7fd;
+  color: #4b5f7d;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hy-stop-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #142542;
+  line-height: 1.3;
+}
+.hy-stop-card.done .hy-stop-title {
+  text-decoration: line-through;
+  color: #6b7d97;
+}
+
+.hy-stop-notes,
+.hy-drive-n {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4b5f7d;
+}
+
+.hy-opts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.hy-opt {
+  border: 1px solid rgba(20, 37, 66, 0.1);
+  background: #f6faff;
+  border-radius: 10px;
+  padding: 9px 10px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hy-opt.selected {
+  border-color: #2a66b8;
+  background: rgba(42, 102, 184, 0.09);
+}
+.hy-opt-k {
+  font-size: 10px;
+  font-weight: 700;
+  color: #2a66b8;
+}
+.hy-opt-t {
+  font-size: 13px;
+  font-weight: 700;
+  color: #142542;
+}
+.hy-opt-n {
+  font-size: 11.5px;
+  color: #4b5f7d;
+}
+
+.hy-stop-links,
+.hy-pb-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+.hy-stop-links a,
+.hy-pb-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #2a66b8;
+  text-decoration: none;
+}
+
+.hy-drive-k {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8093af;
+}
+.hy-drive-v {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #142542;
+}
+.hy-drive-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(42, 102, 184, 0.1);
+  color: #2a66b8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hy-textarea,
+.hy-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(20, 37, 66, 0.14);
+  background: #ffffff;
+  color: #142542;
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 16px; /* Prevents iOS Safari zoom */
+  line-height: 1.45;
+}
+.hy-textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.hy-textarea.sm {
+  min-height: 76px;
+}
+.hy-textarea:focus,
+.hy-input:focus {
+  outline: none;
+  border-color: #2a66b8;
+}
+
+.hy-pb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hy-pb-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.hy-pb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #c45c3e;
+  background: rgba(196, 92, 62, 0.1);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.hy-swap-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 999px;
+  background: #2a66b8;
+  color: #ffffff;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hy-day-pass:hover {
+    border-color: rgba(42, 102, 184, 0.35);
+  }
+  .hy-fab-item:hover {
+    background: #f7fbff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hy-leg-card,
+  .hy-sun-fill,
+  .hy-day-pass,
+  .hy-fab-btn,
+  .hy-dial-tick {
+    transition: none !important;
+  }
+}

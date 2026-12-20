@@ -1,0 +1,3166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-part="p1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>El Salvador '27 — Road Trip V4</title>
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="El Salvador '27" />
+  <meta name="theme-color" content="#07090F" id="theme-color-meta" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & DYNAMIC AMBIENT PART THEMING
+       ========================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      /* Part Accent Colors */
+      --color-p1: #818CF8;        /* Part 1: Deep Indigo */
+      --color-p1-soft: rgba(129, 140, 248, 0.16);
+      --color-p2: #34D399;        /* Part 2: Emerald / Volcanic Teal */
+      --color-p2-soft: rgba(52, 211, 153, 0.16);
+      --color-p3: #38BDF8;        /* Part 3: Ocean Cyan / Sunset Blue */
+      --color-p3-soft: rgba(56, 189, 248, 0.16);
+
+      --color-amber: #FBBF24;
+      --color-amber-soft: rgba(251, 191, 36, 0.16);
+      --color-rose: #FB7185;
+      --color-rose-soft: rgba(251, 113, 133, 0.16);
+
+      /* Active dynamic accent */
+      --accent: var(--color-p1);
+      --accent-soft: var(--color-p1-soft);
+    }
+
+    [data-part="p1"] {
+      --accent: var(--color-p1);
+      --accent-soft: var(--color-p1-soft);
+      --orb-1: rgba(99, 102, 241, 0.36);
+      --orb-2: rgba(139, 92, 246, 0.24);
+    }
+
+    [data-part="p2"] {
+      --accent: var(--color-p2);
+      --accent-soft: var(--color-p2-soft);
+      --orb-1: rgba(16, 185, 129, 0.32);
+      --orb-2: rgba(20, 184, 166, 0.24);
+    }
+
+    [data-part="p3"] {
+      --accent: var(--color-p3);
+      --accent-soft: var(--color-p3-soft);
+      --orb-1: rgba(14, 165, 233, 0.34);
+      --orb-2: rgba(59, 130, 246, 0.24);
+    }
+
+    /* Dark Mode (Default) */
+    [data-theme="dark"] {
+      --bg-outer: #030408;
+      --bg-app: #07090F;
+      --glass-bg: rgba(20, 25, 38, 0.68);
+      --glass-bg-strong: rgba(15, 19, 30, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --glass-border-subtle: rgba(255, 255, 255, 0.06);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --input-bg: rgba(9, 12, 20, 0.76);
+      --elevated-bg: rgba(255, 255, 255, 0.055);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.36);
+      --shadow-nav: 0 14px 38px rgba(0, 0, 0, 0.58);
+      --sheet-bg: rgba(17, 21, 32, 0.96);
+    }
+
+    /* Light Mode */
+    [data-theme="light"] {
+      --bg-outer: #D9E2EC;
+      --bg-app: #F1F5F9;
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(15, 23, 42, 0.09);
+      --glass-border-subtle: rgba(15, 23, 42, 0.055);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --input-bg: rgba(241, 245, 249, 0.94);
+      --elevated-bg: rgba(15, 23, 42, 0.045);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-nav: 0 12px 32px rgba(15, 23, 42, 0.14);
+      --sheet-bg: rgba(255, 255, 255, 0.97);
+      --color-p1: #4F46E5;
+      --color-p2: #059669;
+      --color-p3: #0284C7;
+      --color-amber: #D97706;
+      --color-rose: #E11D48;
+    }
+
+    /* ==========================================================================
+       2. RESET & MOBILE SHELL
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overscroll-behavior-y: none;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 520px) {
+      .app-shell {
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+        border-left: 1px solid var(--glass-border);
+        border-right: 1px solid var(--glass-border);
+      }
+    }
+
+    /* Ambient Glow Orbs */
+    .ambient-bg {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(74px);
+      transition: background 650ms ease;
+    }
+
+    .orb-1 {
+      width: 290px;
+      height: 290px;
+      top: -65px;
+      right: -75px;
+      background: var(--orb-1);
+    }
+
+    .orb-2 {
+      width: 240px;
+      height: 240px;
+      top: 280px;
+      left: -95px;
+      background: var(--orb-2);
+    }
+
+    /* ==========================================================================
+       3. TOP HEADER & STICKY DAY STRIP + PART FILTERS
+       ========================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      padding: calc(10px + var(--safe-top)) 16px 10px 16px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--elevated-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-p2);
+    }
+
+    .status-pill.offline .status-dot {
+      background: var(--color-amber);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--ease-fast);
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* Header SOS Quick-Dial Pill */
+    .sos-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(251, 113, 133, 0.38);
+      background: var(--color-rose-soft);
+      color: var(--color-rose);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform var(--ease-fast);
+    }
+    .sos-pill:active { transform: scale(0.92); }
+
+    /* Sticky Itinerary Sub-Header (Part Filter + Day Strip) */
+    .sticky-itinerary-bar {
+      position: sticky;
+      top: calc(57px + var(--safe-top));
+      z-index: 38;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 8px 0 9px 0;
+    }
+
+    .part-filter-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 0 14px 8px 14px;
+      scrollbar-width: none;
+    }
+    .part-filter-strip::-webkit-scrollbar { display: none; }
+
+    .part-chip {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--elevated-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--ease-fast);
+    }
+
+    .part-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .day-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 0 14px;
+      scrollbar-width: none;
+    }
+    .day-strip::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 56px;
+      padding: 6px 10px;
+      border-radius: 13px;
+      border: 1px solid var(--glass-border);
+      background: var(--elevated-bg);
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: all var(--ease-fast);
+    }
+    .day-pill:active { transform: scale(0.95); }
+
+    .dp-top { display: flex; align-items: center; gap: 4px; }
+    .dp-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .dot-p1 { background: var(--color-p1); }
+    .dot-p2 { background: var(--color-p2); }
+    .dot-p3 { background: var(--color-p3); }
+
+    .dp-num { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+    .dp-date { font-size: 10px; font-weight: 500; color: var(--text-muted); }
+
+    .day-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .day-pill.active .dp-num,
+    .day-pill.active .dp-date { color: var(--accent); }
+
+    /* ==========================================================================
+       4. MAIN CONTENT & FROSTED GLASS BENTO CARDS
+       ========================================================================== */
+    .main-content {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      padding-bottom: calc(98px + var(--safe-bottom));
+    }
+
+    .tab-panel { display: none; animation: tabFade 220ms var(--ease-fast); }
+    .tab-panel.active { display: block; }
+    .panel-pad { padding: 14px 16px 0 16px; }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    /* Bento Dashboard (Itinerary) */
+    .bento-hero {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      margin-bottom: 10px;
+    }
+
+    .bento-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .part-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .day-main-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .day-sub-date {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .bento-stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .bento-stat {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
+      border-radius: 14px;
+      padding: 10px 11px;
+    }
+
+    .bs-k {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .bs-v {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    /* Golden Hour & Beat the Dark Sunset Widget */
+    .sunset-widget {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(244, 63, 94, 0.12));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sw-left { display: flex; flex-direction: column; gap: 2px; }
+    .sw-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-amber);
+    }
+    .sw-times {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .sw-times span {
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+    }
+    .sw-live {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-amber);
+      text-align: right;
+    }
+    .sw-live.dark {
+      background: var(--elevated-bg);
+      border-color: var(--glass-border);
+      color: var(--text-secondary);
+    }
+
+    /* One-Tap Plan B Swap Button */
+    .planb-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--ease-fast);
+    }
+    .planb-btn:active { transform: scale(0.98); }
+    .planb-count {
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--color-amber-soft);
+      color: var(--color-amber);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .planb-card {
+      background: var(--elevated-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 9px;
+    }
+    .planb-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .day-nav-group { display: flex; gap: 6px; }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--ease-fast);
+    }
+    .btn-glass:active { transform: scale(0.95); }
+    .btn-glass:disabled { opacity: 0.35; pointer-events: none; }
+
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: transform var(--ease-fast);
+    }
+    .btn-accent:active { transform: scale(0.95); }
+
+    /* ==========================================================================
+       5. STOP CARDS
+       ========================================================================== */
+    .stop-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-highlight);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .stop-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .stop-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .pill-time {
+      font-family: var(--font-mono);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-drive {
+      background: var(--elevated-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+    }
+
+    .pill-tag {
+      background: var(--color-amber-soft);
+      color: var(--color-amber);
+    }
+
+    .stop-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .ctrl-btn {
+      width: 27px;
+      height: 27px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: var(--elevated-bg);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .ctrl-btn:active { transform: scale(0.9); color: var(--text-primary); }
+    .ctrl-btn.del:active { color: var(--color-rose); }
+
+    .stop-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .stop-notes {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 11px;
+      white-space: pre-line;
+    }
+
+    .map-row { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform var(--ease-fast);
+    }
+    .map-btn:active { transform: scale(0.95); }
+
+    .map-btn-g {
+      background: var(--color-p2-soft);
+      color: var(--color-p2);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+    }
+
+    .map-btn-w {
+      background: var(--color-p3-soft);
+      color: var(--color-p3);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       6. TAB 2: ROUTE (VERTICAL ROAD-TRIP TIMELINE)
+       ========================================================================== */
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .page-title { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+    .page-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    .timeline { position: relative; padding-left: 26px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 14px;
+      bottom: 24px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--color-p1), var(--color-p2) 50%, var(--color-p3));
+      border-radius: 2px;
+      opacity: 0.78;
+    }
+
+    .tl-node { position: relative; margin-bottom: 6px; }
+    .tl-dot {
+      position: absolute;
+      left: -23px;
+      top: 16px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--bg-app);
+      box-shadow: 0 0 12px currentColor;
+      z-index: 2;
+    }
+
+    .tl-connector {
+      position: relative;
+      margin: 7px 0 11px -10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .tl-drive-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .tl-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tl-stage {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .tl-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .tl-note { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; margin: 5px 0 9px 0; }
+
+    /* ==========================================================================
+       7. TAB 3: LISTS (5 SUB-TABS, SEARCH, GROUPED ITEMS, MAPS)
+       ========================================================================== */
+    .subtab-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px;
+      border-radius: 15px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .subtab-strip::-webkit-scrollbar { display: none; }
+
+    .seg-btn {
+      flex: 0 0 auto;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all var(--ease-fast);
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+    .progress-pct { font-size: 19px; font-weight: 800; color: var(--accent); }
+    .progress-txt { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .progress-bar { height: 7px; border-radius: var(--radius-pill); background: var(--elevated-bg); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: var(--radius-pill); background: var(--accent); transition: width 320ms var(--ease-spring); }
+
+    .search-row { margin-bottom: 10px; }
+    .inline-add { display: flex; gap: 8px; margin-bottom: 12px; }
+
+    .group-heading {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 14px 4px 7px 4px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 2px;
+      border-bottom: 1px solid var(--glass-border-subtle);
+      cursor: pointer;
+    }
+    .check-row:last-child { border-bottom: none; }
+
+    .chk-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--glass-border);
+      background: var(--input-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--ease-fast);
+    }
+    .check-row.done .chk-box {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .chk-content { flex: 1; min-width: 0; }
+    .chk-text { font-size: 13.5px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+    .chk-note { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+    .check-row.done .chk-text { color: var(--text-muted); text-decoration: line-through; }
+
+    .chk-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .chk-map {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--color-p2-soft);
+      color: var(--color-p2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .chk-del {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .chk-del:active { color: var(--color-rose); background: var(--color-rose-soft); }
+
+    /* ==========================================================================
+       8. TAB 4 & 5: BASES & LOGISTICS
+       ========================================================================== */
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .info-box {
+      background: var(--elevated-bg);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .info-box-k { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 3px; }
+    .info-box-v { font-size: 12.5px; font-weight: 600; color: var(--text-primary); word-break: break-word; }
+
+    .flight-row {
+      background: var(--elevated-bg);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .flight-top { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+    .flight-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+
+    .rule-item {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--glass-border-subtle);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .rule-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .rule-item strong { color: var(--text-primary); }
+
+    .excluded-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .ex-pill {
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--color-rose-soft);
+      color: var(--color-rose);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .tel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .tel-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 12px 10px;
+      border-radius: 13px;
+      background: var(--elevated-bg);
+      border: 1px solid var(--glass-border);
+      text-decoration: none;
+      color: var(--text-primary);
+      text-align: center;
+      cursor: pointer;
+    }
+    .tel-card:active { transform: scale(0.95); }
+    .tel-card.placeholder { border-style: dashed; opacity: 0.85; }
+    .tel-lbl { font-size: 11px; font-weight: 600; color: var(--text-secondary); line-height: 1.25; }
+    .tel-num { font-size: 14px; font-weight: 800; color: var(--color-rose); word-break: break-word; }
+    .tel-card.placeholder .tel-num { font-size: 11.5px; font-weight: 600; color: var(--color-amber); }
+
+    .backup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+    .btn-danger-outline {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: var(--color-rose);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       9. FLOATING 5-TAB PILL BOTTOM NAV
+       ========================================================================== */
+    .floating-nav-wrap {
+      position: fixed;
+      bottom: calc(12px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 452px;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .floating-nav {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 6px;
+      border-radius: 26px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-nav), var(--glass-highlight);
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      border-radius: 20px;
+      padding: 7px 2px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all var(--ease-fast);
+    }
+    .nav-item span { font-size: 10px; font-weight: 600; }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); }
+
+    /* ==========================================================================
+       10. INPUTS, SLIDE-UP IOS BOTTOM SHEET & TOAST
+       ========================================================================== */
+    input[type="text"], textarea, select {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color var(--ease-fast);
+    }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 80px; line-height: 1.45; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--sheet-bg);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-top: 1px solid var(--glass-border);
+      border-left: 1px solid var(--glass-border);
+      border-right: 1px solid var(--glass-border);
+      border-radius: 26px 26px 0 0;
+      padding: 10px 18px calc(22px + var(--safe-bottom)) 18px;
+      transform: translateY(100%);
+      transition: transform 320ms var(--ease-spring);
+    }
+    .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
+
+    .sheet-handle {
+      width: 38px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--text-muted);
+      opacity: 0.45;
+      margin: 0 auto 14px auto;
+    }
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .sheet-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .sheet-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .sheet-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .btn-sheet-cancel { background: var(--elevated-bg); border: 1px solid var(--glass-border); color: var(--text-primary); }
+    .btn-sheet-save { background: var(--accent); border: none; color: #FFFFFF; }
+    .btn-sheet-delete {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 14px;
+      background: var(--color-rose-soft);
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      color: var(--color-rose);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translate(-50%, -24px);
+      z-index: 120;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 240ms var(--ease-spring);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Dynamic Ambient Glow Orbs -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+
+    <!-- iOS Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span style="color: var(--color-p2);">●</span>
+      <span id="toast-msg">Saved</span>
+    </div>
+
+    <!-- Top Header -->
+    <header class="top-header">
+      <div>
+        <div class="brand-title">El Salvador '27</div>
+        <div class="brand-sub">Jan 5 – 19 · 15-Day Road Trip</div>
+      </div>
+      <div class="header-actions">
+        <button class="sos-pill" id="sos-btn" aria-label="Quick Dial & Safety">🚨 SOS</button>
+        <div class="status-pill" id="net-pill">
+          <span class="status-dot"></span>
+          <span id="net-text">Online</span>
+        </div>
+        <button class="icon-btn" id="theme-btn" aria-label="Toggle Light/Dark Mode"></button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- ==================== TAB 1: ITINERARY ==================== -->
+      <section id="tab-itinerary" class="tab-panel active">
+        <div class="sticky-itinerary-bar">
+          <div class="part-filter-strip" id="part-filter-strip">
+            <button class="part-chip active" data-filter="all">All (15d)</button>
+            <button class="part-chip" data-filter="p1">Part 1: San Salvador</button>
+            <button class="part-chip" data-filter="p2">Part 2: West &amp; Lake</button>
+            <button class="part-chip" data-filter="p3">Part 3: Coast &amp; Finale</button>
+          </div>
+          <div class="day-strip" id="day-strip"></div>
+        </div>
+        <div class="panel-pad" id="itinerary-content"></div>
+      </section>
+
+      <!-- ==================== TAB 2: ROUTE ==================== -->
+      <section id="tab-route" class="tab-panel">
+        <div class="panel-pad">
+          <div class="section-header-row">
+            <div>
+              <div class="page-title">Road-Trip Route</div>
+              <div class="page-sub">Visual driving progression across Parts 1, 2 &amp; 3</div>
+            </div>
+            <button class="btn-accent" id="add-leg-btn">+ Add Leg</button>
+          </div>
+          <div class="timeline" id="route-timeline"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: LISTS ==================== -->
+      <section id="tab-lists" class="tab-panel">
+        <div class="panel-pad">
+          <div class="section-header-row">
+            <div>
+              <div class="page-title">Master Index Lists</div>
+              <div class="page-sub">Checklists, bucket-list places, eats &amp; prep</div>
+            </div>
+          </div>
+          <div class="subtab-strip" id="list-subtabs">
+            <button class="seg-btn active" data-cat="pretrip">Pre-Trip</button>
+            <button class="seg-btn" data-cat="places">Places</button>
+            <button class="seg-btn" data-cat="eat">Eat &amp; Drink</button>
+            <button class="seg-btn" data-cat="foods">Foods</button>
+            <button class="seg-btn" data-cat="malls">Malls &amp; Prep</button>
+          </div>
+          <div id="lists-content"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: BASES ==================== -->
+      <section id="tab-bases" class="tab-panel">
+        <div class="panel-pad">
+          <div class="section-header-row">
+            <div>
+              <div class="page-title">Home Bases</div>
+              <div class="page-sub">4 stays across 14 nights</div>
+            </div>
+            <button class="btn-accent" id="add-base-btn">+ Add Base</button>
+          </div>
+          <div id="bases-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: LOGISTICS ==================== -->
+      <section id="tab-logistics" class="tab-panel">
+        <div class="panel-pad" id="logistics-content"></div>
+      </section>
+    </main>
+
+    <!-- Floating Frosted-Glass 5-Tab Pill Bottom Navigation -->
+    <div class="floating-nav-wrap">
+      <nav class="floating-nav" aria-label="Main Navigation">
+        <button class="nav-item active" data-tab="itinerary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Itinerary</span>
+        </button>
+        <button class="nav-item" data-tab="route">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+          <span>Route</span>
+        </button>
+        <button class="nav-item" data-tab="lists">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Lists</span>
+        </button>
+        <button class="nav-item" data-tab="bases">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Bases</span>
+        </button>
+        <button class="nav-item" data-tab="logistics">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          <span>Logistics</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Slide-Up iOS Bottom Sheet -->
+    <div class="sheet-backdrop" id="sheet-backdrop" role="dialog" aria-modal="true">
+      <div class="sheet-panel" id="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <div class="sheet-title" id="sheet-title">Edit</div>
+          <button class="icon-btn" id="sheet-close" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="sheet-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. UTILITIES & CONSTANTS
+         ======================================================================== */
+      const STORE_KEY = 'es27_v4_data';
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      const gmapsSearch = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q || 'El Salvador')}`;
+      const gmapsDir = (o, d) => `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(d)}`;
+      const wazeSearch = (q) => `https://waze.com/ul?q=${encodeURIComponent(q || 'El Salvador')}`;
+      const telHref = (num) => `tel:${String(num || '').replace(/[^+\d]/g, '')}`;
+
+      const PART_META = {
+        p1: { label: 'Part 1 · San Salvador (5N)', short: 'Part 1', color: 'var(--color-p1)' },
+        p2: { label: 'Part 2 · Western Highlands & Lake (3N)', short: 'Part 2', color: 'var(--color-p2)' },
+        p3: { label: 'Part 3 · Capital & Coast Finale (6N)', short: 'Part 3', color: 'var(--color-p3)' }
+      };
+
+      /* Golden Hour & Beat the Dark Helper (El Salvador is fixed UTC-6 year-round) */
+      function getSunsetInfo(hhmm) {
+        const [h, m] = (hhmm || '17:45').split(':').map(Number);
+        const sunsetMins = h * 60 + m;
+        const goldenMins = sunsetMins - 45;
+
+        const fmt = (total) => {
+          const hr24 = Math.floor(total / 60);
+          const min = total % 60;
+          const ampm = hr24 >= 12 ? 'PM' : 'AM';
+          const hr12 = hr24 % 12 || 12;
+          return `${hr12}:${String(min).padStart(2, '0')} ${ampm}`;
+        };
+
+        // Current time in El Salvador (UTC-6)
+        const svNow = new Date(Date.now() - 6 * 60 * 60 * 1000);
+        const nowMins = svNow.getUTCHours() * 60 + svNow.getUTCMinutes();
+        const diff = sunsetMins - nowMins;
+
+        let liveText = '';
+        let isDark = false;
+        if (diff <= 0) {
+          liveText = 'After Dark (SV)';
+          isDark = true;
+        } else if (diff <= 45) {
+          liveText = `Golden Hour · ${diff}m left`;
+        } else {
+          const hrs = Math.floor(diff / 60);
+          const mins = diff % 60;
+          liveText = `${hrs}h ${mins}m daylight left`;
+        }
+
+        return {
+          sunsetLabel: fmt(sunsetMins),
+          goldenLabel: fmt(goldenMins),
+          liveText,
+          isDark
+        };
+      }
+
+      /* ========================================================================
+         2. COMPLETE V4.0 DEFAULT DATA (REVISED 15 DAYS + SUNSETS + PLAN B + SOS)
+         ======================================================================== */
+      function getDefaultState() {
+        return {
+          theme: 'dark',
+          emergency: [
+            { id: 'em1', label: 'General Emergency', number: '911', note: 'Police / Fire / Emergency' },
+            { id: 'em2', label: 'Medical Emergency (SEM)', number: '132', note: 'Ambulance & Medical' },
+            { id: 'em3', label: 'POLITUR Tourist Police', number: '+503 2511-8302', note: 'English-speaking tourist assistance' },
+            { id: 'em4', label: 'U.S. Embassy San Salvador', number: '+503 2501-2999', note: 'Santa Elena, Antiguo Cuscatlán' },
+            { id: 'em5', label: 'Avis SAL WhatsApp / Roadside', number: '', note: 'Tap Edit to add Avis SAL number' }
+          ],
+          itinerary: [
+            // ================= PART 1: SAN SALVADOR (5 NIGHTS, JAN 5–10) =================
+            {
+              day: 1, date: 'Jan 5', dow: 'Tue', part: 'p1', sunset: '17:42',
+              title: 'Arrival & Settle In',
+              overnight: 'San Salvador', driving: '~45 mins', travelers: 'Solo',
+              notes: '',
+              planB: [
+                { id: 'pb1_1', tag: 'Tired', title: 'Order Room Service / Uber Eats', note: 'Skip going out after travel day; rest up early at base.', q: 'Colonia San Benito, San Salvador' },
+                { id: 'pb1_2', tag: 'Quick Bite', title: 'Bambu City Center', note: 'Easy, safe indoor dining plaza in San Benito.', q: 'Bambu City Center, San Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd1_1', time: '04:30 PM', drive: '', tag: 'Flight',
+                  title: 'Land at SAL Airport',
+                  notes: '• Clear immigration/customs and pick up Avis rental car.',
+                  gmaps: 'El Salvador International Airport', waze: 'El Salvador International Airport'
+                },
+                {
+                  id: 'd1_2', time: '05:30 PM – 06:15 PM', drive: '~45 min', tag: 'Drive',
+                  title: 'Drive to San Salvador Base',
+                  notes: '• Drive ~45 mins north on the paved highway to hotel and check in.',
+                  gmaps: 'Colonia San Benito, San Salvador', waze: 'Colonia San Benito, San Salvador'
+                },
+                {
+                  id: 'd1_3', time: 'Evening', drive: '', tag: 'Dinner',
+                  title: 'Easy First-Night Dinner',
+                  notes: '• Keep it simple and close to base — La Gran Vía (open-air dining plaza) or Lobby Gastrobar (Zona Rosa).\n• Turn in early to rest up.',
+                  gmaps: 'La Gran Via, Antiguo Cuscatlan, El Salvador', waze: 'La Gran Via, El Salvador'
+                }
+              ]
+            },
+            {
+              day: 2, date: 'Jan 6', dow: 'Wed', part: 'p1', sunset: '17:43',
+              title: 'Road-Trip Prep & Solo Freedom Day',
+              overnight: 'San Salvador', driving: '~1 hr total', travelers: 'Solo',
+              notes: '',
+              planB: [
+                { id: 'pb2_1', tag: 'Low Energy / AC', title: 'Millennium Plaza or Galerías Escalón', note: 'Skip Puerta del Diablo stairs for specialty coffee, AC & easy browsing.', q: 'Millennium Plaza, San Salvador' },
+                { id: 'pb2_2', tag: 'Dining', title: 'Plaza Futura (WTC)', note: 'Great city views and relaxed dinner options.', q: 'Plaza Futura, San Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd2_1', time: '09:00 AM – 12:00 PM', drive: '', tag: 'Prep',
+                  title: 'Pre-Trip Essentials & Supermarket Run',
+                  notes: '• Súper Selectos or Walmart: Stock up on two 1-gallon purified water jugs for the car trunk, electrolyte packets, road-trip snacks (nuts/fruit/protein bars), high-SPF sunscreen, bug spray, and water shoes if needed.',
+                  gmaps: 'Super Selectos San Benito, San Salvador', waze: 'Super Selectos San Benito, San Salvador'
+                },
+                {
+                  id: 'd2_2', time: '01:00 PM – 05:30 PM', drive: '~30 min each way (Opt A)', tag: 'Pick One',
+                  title: 'Solo Freedom Afternoon (Option A or B)',
+                  notes: '• Option A (Active Views): Puerta del Diablo (1-hr staircase cliff hike, 360° volcano views — great solo if L prefers skipping steep cliff stairs) + Planes de Renderos for first authentic pupusas with a view.\n• Option B (City & Shopping): Browse Multiplaza or Millennium Plaza, or scout newly rebuilt Mercado San Miguelito.',
+                  gmaps: 'Puerta del Diablo, El Salvador', waze: 'Puerta del Diablo, El Salvador'
+                },
+                {
+                  id: 'd2_3', time: 'Evening', drive: '', tag: 'Dinner',
+                  title: 'Dinner & Downtime',
+                  notes: '• Casual dinner near base — Bambu City Center or Plaza Futura.',
+                  gmaps: 'Bambu City Center, San Salvador', waze: 'Bambu City Center, San Salvador'
+                }
+              ]
+            },
+            {
+              day: 3, date: 'Jan 7', dow: 'Thu', part: 'p1', sunset: '17:44',
+              title: 'L Arrives & Welcome Dinner',
+              overnight: 'San Salvador', driving: '~1 hr 30 mins RT', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb3_1', tag: 'Backup Dining', title: 'Zona Rosa Backups (Alter / Brutto / Lobby)', note: 'If El Xolo is booked or L is tired from flying, pivot to a relaxed Zona Rosa spot.', q: 'Brutto, San Salvador' },
+                { id: 'pb3_2', tag: 'Chill Drinks', title: 'Squirrel Eye Brewing', note: 'Laid-back craft beer spot near San Benito (use Uber).', q: 'Squirrel Eye Brewing, San Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd3_1', time: 'Morning', drive: '', tag: 'Solo',
+                  title: 'Slow Start (Solo)',
+                  notes: '• Coffee, gym session, or any last-minute errands before heading to the airport.',
+                  gmaps: 'San Benito, San Salvador', waze: 'San Benito, San Salvador'
+                },
+                {
+                  id: 'd3_2', time: 'TBD (L\'s Flight)', drive: '~40–45 min each way', tag: 'Airport',
+                  title: 'Airport Pickup for L (SAL)',
+                  notes: '• Leave 20–30 mins early if pickup falls during 4:30–7:00 PM weekday rush hour.\n• Entry Reminder for L: Valid passport (6+ mos), Yellow Fever Intl Certificate (≥10 days prior), return ticket, Check-MIG completed before departing Colombia.',
+                  gmaps: 'El Salvador International Airport', waze: 'El Salvador International Airport'
+                },
+                {
+                  id: 'd3_3', time: 'Evening', drive: 'Uber ~$4', tag: 'Welcome Dinner',
+                  title: 'Celebratory Welcome Dinner & Drinks (Zona Rosa)',
+                  notes: '• Upscale dinner on Boulevard del Hipódromo: El Xolo (reserve ahead; ancestral tasting menu), Monarca, Casa Fuego, or Brutto.\n• Drinks / Nightlife: Nómada (speakeasy) or Squirrel Eye Brewing.\n• Use Uber (~$4) so both can drink — strict 0.0% BAC driving law.',
+                  gmaps: 'El Xolo, San Salvador', waze: 'Boulevard del Hipodromo, San Salvador'
+                }
+              ]
+            },
+            {
+              day: 4, date: 'Jan 8', dow: 'Fri', part: 'p1', sunset: '17:44',
+              title: 'Centro Histórico, Markets & Nightlife',
+              overnight: 'San Salvador', driving: '~30–40 mins (or Uber)', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb4_1', tag: 'Heat / Crowds', title: 'BINAES 24/7 Library & AC Break', note: 'Cool off inside the sleek national library with panoramic plaza views.', q: 'BINAES, San Salvador' },
+                { id: 'pb4_2', tag: 'Chill Night', title: 'Lobby Gastrobar or Bambu City Center', note: 'Skip loud nightlife for an easy dinner & cocktails close to base.', q: 'Lobby Gastrobar, San Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd4_1', time: '10:00 AM – 02:00 PM', drive: 'Drive or Uber', tag: 'Sightseeing',
+                  title: 'Centro Histórico de San Salvador',
+                  notes: '• Palacio Nacional: Tue–Sun 10 AM–11:59 PM (Closed Mon), $5 cash foreigners, guided tour.\n• Iglesia El Rosario: Famous rainbow stained-glass interior (best light mid-morning or late afternoon).\n• Plaza Libertad, Metropolitan Cathedral & National Theater.\n• BINAES (National Library): Sleek 24/7 glass library with upper-floor views over Plaza Gerardo Barrios.',
+                  gmaps: 'Palacio Nacional de El Salvador, San Salvador', waze: 'Palacio Nacional, San Salvador'
+                },
+                {
+                  id: 'd4_2', time: '02:30 PM – 04:30 PM', drive: '', tag: 'Markets',
+                  title: 'Mercado San Miguelito & Artisan Crafts',
+                  notes: '• Mercado San Miguelito: Rebuilt modern 4-level market with 1,000+ stalls, gardens, and panoramic food terrace — lunch (pupusas, yuca frita, atol de elote, horchata de morro).\n• Optional Souvenir Stop: Mercado Nacional de Artesanías (cleanest one-stop shop for indigo textiles & local crafts).',
+                  gmaps: 'Mercado San Miguelito, San Salvador', waze: 'Mercado San Miguelito, San Salvador'
+                },
+                {
+                  id: 'd4_3', time: 'Evening', drive: 'Take Uber', tag: 'Nightlife',
+                  title: 'Friday Nightlife (Option A or B)',
+                  notes: '• Option A: Paseo El Carmen (Santa Tecla) — walkable bars, live music & outdoor dining.\n• Option B: Zona Rosa upscale lounges/live music (e.g., Republik — dress code, ~$10 cover).\n• Take Uber (0.0% BAC law).',
+                  gmaps: 'Paseo El Carmen, Santa Tecla, El Salvador', waze: 'Paseo El Carmen, Santa Tecla'
+                }
+              ]
+            },
+            {
+              day: 5, date: 'Jan 9', dow: 'Sat', part: 'p1', sunset: '17:45',
+              title: 'El Boquerón Volcano, Rainbow Slide & Pack',
+              overnight: 'San Salvador', driving: '~55 mins RT', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb5_1', tag: 'Foggy Volcano', title: 'La Gran Vía & Multiplaza', note: 'If El Boquerón is socked in with clouds, enjoy open-air dining & shopping in Santa Elena.', q: 'La Gran Via, Antiguo Cuscatlan, El Salvador' },
+                { id: 'pb5_2', tag: 'Inland Views', title: 'Lake Ilopango Overlook', note: '35-min drive SE for crater lake lunch instead of volcano.', q: 'Lago de Ilopango, El Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd5_1', time: '09:00 AM – 11:30 AM', drive: '~25 min up', tag: 'Volcano',
+                  title: 'El Boquerón National Park',
+                  notes: '• Open daily 8:00 AM–5:00 PM. Entry $2 foreigners + $1 parking (small cash).\n• Easy 20–25 min paved walk in cool mountain air to viewpoints overlooking the volcano crater and inner Boqueroncito cone.',
+                  gmaps: 'Parque Nacional El Boqueron, El Salvador', waze: 'Parque Nacional El Boqueron'
+                },
+                {
+                  id: 'd5_2', time: '12:00 PM – 02:30 PM', drive: '5 min', tag: 'Lunch & Fun',
+                  title: 'Picnic Steakhouse & Rainbow Slide',
+                  notes: '• Located right down the road from El Boquerón — volcano-side lunch and ride the famous Rainbow Slide.',
+                  gmaps: 'Picnic Steakhouse El Boqueron, El Salvador', waze: 'Picnic Steakhouse El Boqueron'
+                },
+                {
+                  id: 'd5_3', time: '03:00 PM – Evening', drive: '~25 min down', tag: 'Prep',
+                  title: 'City Chill & Pack for West',
+                  notes: '• Optional stop: Multiplaza, La Gran Vía, or Santa Tecla Central Market.\n• Pack bags and rest up for Sunday\'s 9:00 AM departure to Juayúa & Western Highlands.',
+                  gmaps: 'Multiplaza, Antiguo Cuscatlan, El Salvador', waze: 'Multiplaza, El Salvador'
+                }
+              ]
+            },
+
+            // ================= PART 2: WESTERN EL SALVADOR — REVISED 3 NIGHTS (JAN 10–13) =================
+            {
+              day: 6, date: 'Jan 10', dow: 'Sun', part: 'p2', sunset: '17:48',
+              title: 'San Salvador → Juayúa Festival → Hot Springs',
+              overnight: 'Termales de Santa Teresa', driving: '~2 hrs 10 mins', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb6_1', tag: 'Festival Crowds', title: 'Skip Salcoatitán & Head Early to Hot Springs', note: 'Leave Juayúa by 2:30 PM to beat dark roads and enjoy extra geothermal pool time.', q: 'Termales de Santa Teresa, Ahuachapan' },
+                { id: 'pb6_2', tag: 'Quick Coffee', title: 'Concepción de Ataco Stop', note: 'Grab quiet coffee in Ataco if Juayúa plaza feels too packed.', q: 'Concepcion de Ataco, El Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd6_1', time: '09:00 AM', drive: '~1 hr 30 min W', tag: 'Road Trip',
+                  title: 'Depart San Salvador Westbound',
+                  notes: '• Drive ~1 hr 30 min west toward the Ruta de las Flores.\n• Optional quick stop in Salcoatitán (coffee & 350-year-old Ceiba tree).',
+                  gmaps: 'Salcoatitan, El Salvador', waze: 'Salcoatitan, El Salvador'
+                },
+                {
+                  id: 'd6_2', time: '11:00 AM – 03:30 PM', drive: '', tag: 'Festival',
+                  title: 'Juayúa (Feria Gastronómica & Cristo Negro)',
+                  notes: '• Explore the weekend open-air food festival (CASH ONLY — small USD bills), Black Christ church, and main plaza.\n• Guarded parqueos near center ($1–$3 cash).',
+                  gmaps: 'Juayua, El Salvador', waze: 'Juayua, El Salvador'
+                },
+                {
+                  id: 'd6_3', time: '03:30 PM', drive: '~40 min NW', tag: 'Drive',
+                  title: 'Drive to Termales de Santa Teresa',
+                  notes: '• Drive ~40 mins northwest; arrive before 5:48 PM sunset (final road stretch is unlit).',
+                  gmaps: 'Termales de Santa Teresa, Ahuachapan, El Salvador', waze: 'Termales de Santa Teresa, Ahuachapan'
+                },
+                {
+                  id: 'd6_4', time: '04:15 PM – Late', drive: '', tag: 'Hot Springs',
+                  title: 'Termales de Santa Teresa Check-In & Soak',
+                  notes: '• Check in, eat dinner on-site, and soak in the lit-up geothermal pools and volcanic mud baths.',
+                  gmaps: 'Termales de Santa Teresa, Ahuachapan, El Salvador', waze: 'Termales de Santa Teresa'
+                }
+              ]
+            },
+            {
+              day: 7, date: 'Jan 11', dow: 'Mon', part: 'p2', sunset: '17:47',
+              title: 'Hot Springs → Ataco → Apaneca → Lake Coatepeque',
+              overnight: 'Lake Coatepeque', driving: '~1 hr 20 mins', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb7_1', tag: 'Windy / Tired', title: 'Skip Apaneca Activities → Early Lake Check-In', note: 'Head straight to Lake Coatepeque after Ataco lunch for extra pool & dock time at Cardedeu / Villas Noelia.', q: 'Lago de Coatepeque, El Salvador' },
+                { id: 'pb7_2', tag: 'Easy Coffee', title: 'El Carmen Estate Coffee Tasting', note: 'Relaxed seated coffee tour in Ataco instead of ATV dirt roads.', q: 'El Carmen Estate, Ataco, El Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd7_1', time: '08:00 AM – 10:30 AM', drive: '', tag: 'Relax',
+                  title: 'Quiet Monday Morning Soak & Checkout',
+                  notes: '• Enjoy a peaceful morning soak and breakfast at Termales de Santa Teresa before checking out.',
+                  gmaps: 'Termales de Santa Teresa, Ahuachapan, El Salvador', waze: 'Termales de Santa Teresa'
+                },
+                {
+                  id: 'd7_2', time: '10:45 AM – 12:30 PM', drive: '~15 min', tag: 'Town',
+                  title: 'Concepción de Ataco',
+                  notes: '• Stroll murals, artisan shops, Mirador de la Cruz, and grab early lunch/coffee.\n• Optional: El Carmen Estate coffee farm.',
+                  gmaps: 'Concepcion de Ataco, El Salvador', waze: 'Concepcion de Ataco, El Salvador'
+                },
+                {
+                  id: 'd7_3', time: '12:45 PM – 04:00 PM', drive: '~15 min', tag: 'Adventure',
+                  title: 'Apaneca Cluster (Café Albania & Laguna Verde)',
+                  notes: '• Café Albania: Entry ~$5 (redeemable); Rainbow Slide ($10), Bike Zipline ($10), Labyrinth ($3). Lock valuables in trunk; bring light jacket.\n• Laguna Verde ATV / Buggy Tour: Book in person Monday at Apaneca\'s main square (~$35/person, 90-min tame guided ride; 2-seater buggies available).',
+                  gmaps: 'Cafe Albania, Apaneca, El Salvador', waze: 'Cafe Albania, Apaneca'
+                },
+                {
+                  id: 'd7_4', time: '04:00 PM', drive: '~50 min E', tag: 'Check-In',
+                  title: 'Drive to Lake Coatepeque',
+                  notes: '• Check in before 5:47 PM sunset and enjoy lakeside dinner.',
+                  gmaps: 'Lago de Coatepeque, El Salvador', waze: 'Lago de Coatepeque, El Salvador'
+                }
+              ]
+            },
+            {
+              day: 8, date: 'Jan 12', dow: 'Tue', part: 'p2', sunset: '17:47',
+              title: 'Cerro Verde National Park + Lake Water Day',
+              overnight: 'Lake Coatepeque', driving: '~45 mins RT', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb8_1', tag: 'Cloudy Morning', title: 'Full Lakeside Pool & Dock Day', note: 'Skip the drive up to Cerro Verde if fogged in; stay by the water with kayaks & ceviche.', q: 'Cardedeu Residence, Lago de Coatepeque' },
+                { id: 'pb8_2', tag: 'Quick Scenic Stop', title: 'Coffee Only at Casa 1800 Cerro Verde', note: 'Skip trails and just enjoy volcano views over highland coffee.', q: 'Casa 1800 Cerro Verde, El Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd8_1', time: '09:00 AM – 12:30 PM', drive: '~20–25 min up', tag: 'Nature',
+                  title: 'Cerro Verde National Park & Casa 1800',
+                  notes: '• Open 8:00 AM–8:00 PM ($3 foreign entry + $1 parking, cash).\n• Easy shaded cloud-forest trails with volcano views.\n• Coffee/early lunch at Casa 1800 Cerro Verde.',
+                  gmaps: 'Parque Nacional Cerro Verde, El Salvador', waze: 'Cerro Verde National Park, El Salvador'
+                },
+                {
+                  id: 'd8_2', time: '01:00 PM – Evening', drive: '~20 min down', tag: 'Lake Day',
+                  title: 'Lake Coatepeque Afternoon',
+                  notes: '• Kayaks ($5–$10/hr), jet skis, or 45-min Teopan Island boat tour, plus pool/dock sunset and lakeside seafood dinner.',
+                  gmaps: 'Lago de Coatepeque, Santa Ana, El Salvador', waze: 'Lago de Coatepeque'
+                }
+              ]
+            },
+            {
+              day: 9, date: 'Jan 13', dow: 'Wed', part: 'p2', sunset: '17:47',
+              title: 'Slow Lake Morning → Santa Ana City → San Salvador',
+              overnight: 'San Salvador', driving: '~1 hr 30 mins total', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb9_1', tag: 'Skip Ruins / Traffic', title: 'Skip Tazumal → Direct to San Salvador', note: 'Skip the 20-min Tazumal detour to reach San Salvador well before 4:30 PM rush hour.', q: 'Colonia San Benito, San Salvador' },
+                { id: 'pb9_2', tag: 'Easy Dinner', title: 'La Gran Vía or Bambu City Center', note: 'Casual dinner near your San Salvador apartment while laundry runs.', q: 'La Gran Via, Antiguo Cuscatlan, El Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd9_1', time: '08:00 AM – 11:00 AM', drive: '', tag: 'Checkout',
+                  title: 'Slow Lakeside Breakfast & Checkout',
+                  notes: '• Enjoy a leisurely morning on Lake Coatepeque before packing up and checking out.',
+                  gmaps: 'Lago de Coatepeque, El Salvador', waze: 'Lago de Coatepeque'
+                },
+                {
+                  id: 'd9_2', time: '11:30 AM – 03:00 PM', drive: '~25 min N', tag: 'Architecture',
+                  title: 'Santa Ana City',
+                  notes: '• Tour the Neo-Gothic Santa Ana Cathedral, National Theater of Santa Ana, and Parque Libertad; grab lunch/coffee.\n• Optional 20-min add-on: Tazumal Mayan ruins.',
+                  gmaps: 'Catedral de Santa Ana, El Salvador', waze: 'Catedral de Santa Ana'
+                },
+                {
+                  id: 'd9_3', time: '03:00 PM', drive: '~1 hr E', tag: 'Return & Reset',
+                  title: 'Drive Back to San Salvador & Laundry Reset',
+                  notes: '• Drive ~1 hr east on Pan-American Hwy, arriving around 4:00 PM (ahead of peak rush hour).\n• Check into San Salvador apartment (San Benito / Santa Elena / Santa Tecla) and run your mid-trip washer/dryer reset.',
+                  gmaps: 'Colonia San Benito, San Salvador', waze: 'Colonia San Benito, San Salvador'
+                }
+              ]
+            },
+
+            // ================= PART 3: SAN SALVADOR PART 2 & COAST — REVISED 6 NIGHTS (JAN 13–19) =================
+            {
+              day: 10, date: 'Jan 14', dow: 'Thu', part: 'p3', sunset: '17:48',
+              title: 'San Salvador Flex & City Day',
+              overnight: 'San Salvador', driving: '~20–40 mins local', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb10_1', tag: 'Extra Sightseeing', title: 'Missed Part 1 Spots (BINAES / Puerta del Diablo)', note: 'Great flex day to catch anything skipped during Part 1.', q: 'Puerta del Diablo, El Salvador' },
+                { id: 'pb10_2', tag: 'Backup Dining', title: 'Zona Rosa Backups (Alter / Monarca / Casa Fuego)', note: 'Pick whichever top Zona Rosa spot you haven\'t tried yet.', q: 'Monarca, San Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd10_1', time: 'Morning', drive: '', tag: 'Slow Start',
+                  title: 'Slow Start, Gym & Coffee',
+                  notes: '• Laundry is already done from Wednesday! Sleep in, hit the gym, and grab specialty coffee.',
+                  gmaps: 'Colonia San Benito, San Salvador', waze: 'Colonia San Benito, San Salvador'
+                },
+                {
+                  id: 'd10_2', time: 'Afternoon', drive: '~20 min local', tag: 'City Chill',
+                  title: 'Relaxed City Browsing or Missed Spots',
+                  notes: '• Browse Millennium Plaza or Galerías Escalón, or revisit any missed Part 1 spots.',
+                  gmaps: 'Millennium Plaza, San Salvador', waze: 'Millennium Plaza, San Salvador'
+                },
+                {
+                  id: 'd10_3', time: 'Evening', drive: 'Take Uber', tag: 'Dinner',
+                  title: 'Upscale Dinner (Zona Rosa / San Benito)',
+                  notes: '• Hit whichever top San Benito spot you didn\'t visit in Part 1: El Xolo (reserve ahead), Alter, Casa Fuego, or Monarca. Use Uber.',
+                  gmaps: 'Alter Restaurant, San Salvador', waze: 'Zona Rosa, San Salvador'
+                }
+              ]
+            },
+            {
+              day: 11, date: 'Jan 15', dow: 'Fri', part: 'p3', sunset: '17:48',
+              title: 'Coastal Day Trip #1: Classic Surf City',
+              overnight: 'San Salvador', driving: '~1 hr 20 mins RT', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb11_1', tag: 'El Tunco Crowds', title: 'Stay at Hotel Los Farallones Pool', note: 'Skip El Tunco parking & crowds; enjoy sunset drinks/dinner right at Los Farallones.', q: 'Hotel Los Farallones, La Libertad, El Salvador' },
+                { id: 'pb11_2', tag: 'Beach Traffic', title: 'Lake Ilopango + Panchimalco', note: 'Swap coastal highway entirely for crater lake lunch 35 mins SE.', q: 'Lago de Ilopango, El Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd11_1', time: '10:00 AM – 11:15 AM', drive: '~40 min S', tag: 'Coast',
+                  title: 'Puerto de La Libertad (Malecón & Fish Market)',
+                  notes: '• Walk the pier, watch local fishermen haul in the morning catch, and grab ultra-fresh ceviche or cóctel de conchas.',
+                  gmaps: 'Malecon Puerto de La Libertad, El Salvador', waze: 'Puerto de La Libertad'
+                },
+                {
+                  id: 'd11_2', time: '11:30 AM – 04:30 PM', drive: '10 min', tag: 'Beach Club',
+                  title: 'Hotel Los Farallones Day Pass (El Sunzal)',
+                  notes: '• $50/person (includes $15 F&B credit, freshwater & infinity pools, beach access, changing rooms, showers & towels; 9 AM–6 PM).\n• Great way to enjoy the coast and rinse off saltwater before dinner.',
+                  gmaps: 'Hotel Los Farallones, La Libertad, El Salvador', waze: 'Hotel Los Farallones, El Salvador'
+                },
+                {
+                  id: 'd11_3', time: '05:00 PM – 07:30 PM', drive: '~40 min N back', tag: 'Sunset',
+                  title: 'El Tunco Sunset & Dinner',
+                  notes: '• Park in a guarded lot (parqueo, $2–$3 cash) at town entrance; lock bags/electronics in trunk.\n• Walk beach lanes for 5:48 PM sunset and casual coastal dinner.\n• Driver Reminder: Strict 0.0% BAC law — mocktails/sodas only for the drive back up.',
+                  gmaps: 'Playa El Tunco, El Salvador', waze: 'Playa El Tunco'
+                }
+              ]
+            },
+            {
+              day: 12, date: 'Jan 16', dow: 'Sat', part: 'p3', sunset: '17:49',
+              title: 'Colonial Day Trip: Suchitoto + Final City Night',
+              overnight: 'San Salvador', driving: '~2 hrs 30 mins RT', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb12_1', tag: 'Skip Long Drive', title: 'Santa Tecla Market + Paseo El Carmen', note: 'Skip the 2.5-hr round-trip to Suchitoto for a relaxed Santa Tecla afternoon.', q: 'Paseo El Carmen, Santa Tecla' },
+                { id: 'pb12_2', tag: 'Backup Nightlife', title: 'Squirrel Eye Brewing or Lobby Gastrobar', note: 'Low-key cocktails instead of Republik cover/dress code.', q: 'Squirrel Eye Brewing, San Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd12_1', time: '09:30 AM – 03:30 PM', drive: '~1 hr 15 min each way', tag: 'Colonial',
+                  title: 'Suchitoto (Dodging Saturday Beach Traffic)',
+                  notes: '• Stroll cobblestone colonial streets, visit white Santa Lucía Church, browse art galleries & indigo workshops, optional Lake Suchitlán boat ride.\n• Lunch & coffee with panoramic lake views at Casa 1800 Suchitoto.',
+                  gmaps: 'Casa 1800 Suchitoto, El Salvador', waze: 'Suchitoto, El Salvador'
+                },
+                {
+                  id: 'd12_2', time: '04:45 PM', drive: '', tag: 'Rest',
+                  title: 'Return to San Salvador & Rest',
+                  notes: '• Head back to base, shower, and recharge for Saturday night.',
+                  gmaps: 'Colonia San Benito, San Salvador', waze: 'Colonia San Benito, San Salvador'
+                },
+                {
+                  id: 'd12_3', time: 'Evening', drive: 'Take Uber', tag: 'Nightlife',
+                  title: 'Final Big Saturday Night Out',
+                  notes: '• Upscale cocktails & dinner in San Benito / Zona Rosa (Nómada, Republik, Lobby Gastrobar) OR live music & outdoor dining at Paseo El Carmen (Santa Tecla). Use Uber.',
+                  gmaps: 'Nomada, San Salvador', waze: 'Zona Rosa, San Salvador'
+                }
+              ]
+            },
+            {
+              day: 13, date: 'Jan 17', dow: 'Sun', part: 'p3', sunset: '17:49',
+              title: 'L\'s Last Full Day (Option A or B)',
+              overnight: 'San Salvador', driving: '~1 hr 15m – 2 hrs RT', travelers: '2 Adults',
+              notes: '',
+              planB: [
+                { id: 'pb13_1', tag: 'Zero Beach Traffic', title: 'Lake Ilopango + Panchimalco', note: 'Instant pivot if Sunday coastal highway looks backed up.', q: 'Lago de Ilopango, El Salvador' },
+                { id: 'pb13_2', tag: 'Farewell Dinner', title: 'Casa Fuego or Monarca', note: 'Memorable final dinner with L in San Benito.', q: 'Casa Fuego, San Salvador' }
+              ],
+              stops: [
+                {
+                  id: 'd13_1', time: 'Option A', drive: '~50m – 1 hr 15m', tag: 'Beach Finale',
+                  title: 'Upscale Beach Finale (El Zonte or Playa Mizata)',
+                  notes: '• El Zonte (Bitcoin Beach): ~50-min drive; quiet, bohemian surf town with boutique cafés & oceanfront lunch.\n• NAWi Beach House (Playa Mizata): ~1 hr 15 min drive (25–30 mins W of El Zonte). Adults-only (18+) day pass $45/pp ($20 dining credit, welcome daiquiri w/ virgin option, infinity pool 8 AM–8 PM, valid til 9 PM). MUST book online in advance — no walk-ins.',
+                  gmaps: 'NAWi Beach House, Playa Mizata, El Salvador', waze: 'Playa El Zonte, El Salvador'
+                },
+                {
+                  id: 'd13_2', time: 'Option B', drive: '~35 min SE', tag: 'Inland Views',
+                  title: 'Inland Views & Farewell City Day (Zero Beach Traffic)',
+                  notes: '• Drive ~35 mins SE to Lake Ilopango for relaxed lunch overlooking the crater lake.\n• Pair with Panchimalco & Puerta del Diablo (if L hasn\'t seen it yet), then return for farewell dinner in San Salvador.',
+                  gmaps: 'Lago de Ilopango, El Salvador', waze: 'Lago de Ilopango, El Salvador'
+                }
+              ]
+            },
+            {
+              day: 14, date: 'Jan 18', dow: 'Mon', part: 'p3', sunset: '17:50',
+              title: 'L Departs & Solo Wind-Down',
+              overnight: 'San Salvador / Airport', driving: '~1 hr 30 mins RT', travelers: '2 Adults → Solo',
+              notes: '',
+              planB: [
+                { id: 'pb14_1', tag: 'Easy Morning', title: 'Airport Hotel + Mon Night Car Return', note: 'Return Avis car Monday evening after dropping L off and sleep 5 mins from SAL terminal.', q: 'El Salvador International Airport' }
+              ],
+              stops: [
+                {
+                  id: 'd14_1', time: 'Morning', drive: '', tag: 'Souvenirs',
+                  title: 'Slow Breakfast & Last-Minute Shopping',
+                  notes: '• Final souvenir run at Mercado Nacional de Artesanías or Multiplaza.',
+                  gmaps: 'Mercado Nacional de Artesanias, San Salvador', waze: 'Mercado Nacional de Artesanias, San Salvador'
+                },
+                {
+                  id: 'd14_2', time: 'TBD (L\'s Flight)', drive: '~40–45 min each way', tag: 'Airport',
+                  title: 'Airport Drop-Off for L (SAL)',
+                  notes: '• Drive ~40–45 mins to SAL Airport to drop off L for return flight to Colombia.',
+                  gmaps: 'El Salvador International Airport', waze: 'El Salvador International Airport'
+                },
+                {
+                  id: 'd14_3', time: 'Evening', drive: '', tag: 'Decision',
+                  title: 'Final Prep & Car Return Decision',
+                  notes: '• Pack up for Tuesday\'s 07:35 AM flight.\n• Option 1: Keep car overnight, leave San Salvador at 04:30 AM Tue, use Avis 24-hour key drop box.\n• Option 2: Return Avis car Mon evening after dropping L off and sleep at an airport hotel (5 mins from terminal).',
+                  gmaps: 'El Salvador International Airport', waze: 'El Salvador International Airport'
+                }
+              ]
+            },
+            {
+              day: 15, date: 'Jan 19', dow: 'Tue', part: 'p3', sunset: '17:50',
+              title: 'Flight Home (Solo)',
+              overnight: 'Home', driving: '~45 mins', travelers: 'Solo',
+              notes: '',
+              planB: [
+                { id: 'pb15_1', tag: 'Buffer', title: 'Avis 24-Hr Key Drop Box', note: 'Counter opens at 6:00 AM; use key drop box at 5:15 AM and snap photos of fuel gauge & car.', q: 'Avis El Salvador International Airport' }
+              ],
+              stops: [
+                {
+                  id: 'd15_1', time: '04:30 AM', drive: '~45 min', tag: 'Drive',
+                  title: 'Depart for SAL Airport',
+                  notes: '• Zero traffic pre-dawn drive from San Salvador to SAL.',
+                  gmaps: 'El Salvador International Airport', waze: 'El Salvador International Airport'
+                },
+                {
+                  id: 'd15_2', time: '05:15 AM', drive: '', tag: 'Car Return',
+                  title: 'Drop Avis Rental Car',
+                  notes: '• Use Avis 24-hour key drop box (counter opens at 6:00 AM).',
+                  gmaps: 'Avis El Salvador International Airport', waze: 'El Salvador International Airport'
+                },
+                {
+                  id: 'd15_3', time: '07:35 AM', drive: '', tag: 'Flight',
+                  title: 'International Flight Home (Avianca AV310)',
+                  notes: '• SAL → MIA. Safe travels home!',
+                  gmaps: 'El Salvador International Airport', waze: 'El Salvador International Airport'
+                }
+              ]
+            }
+          ],
+
+          // ================= ROUTE TIMELINE (REVISED 3-NIGHT WEST LOOP) =================
+          route: [
+            { id: 'r1', part: 'p1', stage: 'Part 1 · Arrival · Jan 5', name: 'SAL International Airport', note: 'Land 4:30 PM · Pick up Avis rental car', driveToNext: '~45 min N (Paved Hwy)', query: 'El Salvador International Airport' },
+            { id: 'r2', part: 'p1', stage: 'Part 1 · Base 1 · Jan 5–10 (5 Nights)', name: 'San Salvador (San Benito / Santa Tecla)', note: 'Centro Histórico, Mercado San Miguelito, El Boquerón, Puerta del Diablo & L\'s pickup', driveToNext: '~1 hr 30 min W (Ruta de las Flores)', query: 'Colonia San Benito, San Salvador' },
+            { id: 'r3', part: 'p2', stage: 'Part 2 · Day 6 · Sun Jan 10', name: 'Juayúa (Feria Gastronómica & Cristo Negro)', note: 'Weekend food festival & patron saint festivities (Optional Salcoatitán Ceiba stop)', driveToNext: '~40 min NW (Arrive before 5:48 PM sunset)', query: 'Juayua, El Salvador' },
+            { id: 'r4', part: 'p2', stage: 'Part 2 · Base 2 · Sun Jan 10 (1 Night)', name: 'Termales de Santa Teresa (Ahuachapán)', note: '30 natural geothermal pools, mineral saunas & volcanic mud baths', driveToNext: '~15 min (Ataco) + ~15 min (Apaneca)', query: 'Termales de Santa Teresa, Ahuachapan' },
+            { id: 'r5', part: 'p2', stage: 'Part 2 · Day 7 · Mon Jan 11', name: 'Ataco & Apaneca (Café Albania & Laguna Verde)', note: 'Murals, coffee, Rainbow Slide/Zipline & 90-min Laguna Verde ATV/Buggy tour', driveToNext: '~50 min E to Caldera', query: 'Cafe Albania, Apaneca, El Salvador' },
+            { id: 'r6', part: 'p2', stage: 'Part 2 · Base 3 · Jan 11–13 (2 Nights)', name: 'Lake Coatepeque (+ Cerro Verde & Santa Ana)', note: 'Tue: Cerro Verde (~25m) & lake kayaks | Wed: Santa Ana Cathedral (~25m) → San Salvador', driveToNext: '~1 hr E (Pan-American Hwy, 3:00 PM Wed)', query: 'Lago de Coatepeque, El Salvador' },
+            { id: 'r7', part: 'p3', stage: 'Part 3 · Base 4 · Jan 13–19 (6 Nights)', name: 'San Salvador Part 2 (Laundry Reset & Hub)', note: 'Arrive Wed 4:00 PM for washer/dryer reset; Thu flex day; Fri–Sun day trips', driveToNext: '~40 min S (Surf City) / ~1 hr 15m NE (Suchitoto)', query: 'Santa Elena, Antiguo Cuscatlan, El Salvador' },
+            { id: 'r8', part: 'p3', stage: 'Part 3 · Days 11–13 Day Trips', name: 'La Libertad, El Tunco, El Zonte / NAWi & Suchitoto', note: 'Fri: Surf City + Los Farallones | Sat: Suchitoto | Sun: El Zonte / NAWi or Ilopango', driveToNext: '~45 min S (04:30 AM Tue)', query: 'Playa El Tunco, El Salvador' },
+            { id: 'r9', part: 'p3', stage: 'Part 3 · Departure · Tue Jan 19', name: 'SAL International Airport', note: '05:15 AM Avis 24-hr key drop · 07:35 AM Avianca AV310 → MIA', driveToNext: '', query: 'El Salvador International Airport' }
+          ],
+
+          // ================= 4 HOME BASES (REVISED DATES) =================
+          bases: [
+            {
+              id: 'b1', part: 'p1', title: 'San Salvador — Part 1',
+              dates: 'Tue Jan 5 – Sun Jan 10 · 5 Nights', area: 'San Benito / Santa Tecla',
+              hotel: 'TBD — Tap Edit', address: '', checkin: '3:00 PM', checkout: '11:00 AM', conf: '',
+              notes: 'Parking, Wi-Fi & gate code notes...'
+            },
+            {
+              id: 'b2', part: 'p2', title: 'Termales de Santa Teresa',
+              dates: 'Sun Jan 10 – Mon Jan 11 · 1 Night', area: 'Ahuachapán',
+              hotel: 'Termales de Santa Teresa', address: 'Ahuachapán, El Salvador', checkin: '3:00 PM', checkout: '11:00 AM', conf: '',
+              notes: 'Book early — weekend during Juayúa Cristo Negro festival. Arrive before 5:48 PM sunset (final road unlit).'
+            },
+            {
+              id: 'b3', part: 'p2', title: 'Lake Coatepeque',
+              dates: 'Mon Jan 11 – Wed Jan 13 · 2 Nights', area: 'Lake Coatepeque, Santa Ana',
+              hotel: 'Cardedeu Residence / Villas Noelia (TBD)', address: 'Lago de Coatepeque, El Salvador', checkin: '3:00 PM', checkout: '11:00 AM', conf: '',
+              notes: 'Lakeside dock, kayaks & caldera sunset views.'
+            },
+            {
+              id: 'b4', part: 'p3', title: 'San Salvador — Part 2',
+              dates: 'Wed Jan 13 – Tue Jan 19 · 6 Nights', area: 'San Benito / Santa Elena / Santa Tecla',
+              hotel: 'Modern Apt w/ Washer & Dryer (TBD)', address: '', checkin: '4:00 PM', checkout: '11:00 AM', conf: '',
+              notes: 'Arrive Wed 4:00 PM for mid-trip laundry reset, secure parking & fast WiFi (or Airport Hotel night of Jan 18).'
+            }
+          ],
+
+          // ================= LOGISTICS =================
+          logistics: {
+            outbound: 'Avianca AV311 · MIA → SAL · Tue Jan 5 at 14:45 (Lands 16:30)',
+            returnFlight: 'Avianca AV310 · SAL → MIA · Tue Jan 19 at 07:35',
+            companion: 'Thu Jan 7 – Mon Jan 18 · Colombia ↔ SAL',
+            flightConf: '',
+            carCompany: 'Avis Rental Car',
+            carLocation: 'SAL International Airport (Pickup Jan 5 / Drop Jan 19)',
+            carConf: '',
+            carNotes: '24-hour key drop box available for 05:15 AM Tuesday return (counter opens 6:00 AM). Or return Mon evening & stay at airport hotel.'
+          },
+
+          // ================= MASTER INDEX CHECKLISTS (5 SUB-TABS) =================
+          lists: {
+            pretrip: [
+              { id: 'pt1', group: 'Entry Docs & Flights', text: 'Passport valid 6+ months (Both travelers)', note: 'Verify expiration date', done: false },
+              { id: 'pt2', group: 'Entry Docs & Flights', text: 'Yellow Fever International Certificate (L)', note: 'Administered ≥10 days prior for Colombia → El Salvador', done: false },
+              { id: 'pt3', group: 'Entry Docs & Flights', text: 'Return ticket & Colombia Check-MIG (L)', note: 'Complete Check-MIG before departing Colombia', done: false },
+              { id: 'pt4', group: 'Entry Docs & Flights', text: 'Confirm Avianca flights AV311 & AV310', note: 'Jan 5 14:45 MIA→SAL | Jan 19 07:35 SAL→MIA', done: false },
+              { id: 'pt5', group: 'Bookings & Reservations', text: 'Confirm Avis rental car reservation', note: 'Verify CDW card coverage & 24-hr key drop', done: false },
+              { id: 'pt6', group: 'Bookings & Reservations', text: 'Book Termales de Santa Teresa early', note: 'Sun Jan 10 — busy Juayúa festival weekend', done: false },
+              { id: 'pt7', group: 'Bookings & Reservations', text: 'Reserve El Xolo ahead of time', note: 'Ancestral Salvadoran tasting menu in San Benito', done: false },
+              { id: 'pt8', group: 'Bookings & Reservations', text: 'Book NAWi Beach House online in advance', note: 'If doing Option A on Sun Jan 17 — no walk-in passes', done: false },
+              { id: 'pt9', group: 'Cash, Tech & Packing', text: 'Download Offline Google Maps & Waze', note: 'Cell service drops around Cerro Verde', done: false },
+              { id: 'pt10', group: 'Cash, Tech & Packing', text: 'Small USD cash ($1s, $5s, $10s)', note: 'Juayúa festival, park entries ($2–$5), parqueos ($1–$3)', done: false },
+              { id: 'pt11', group: 'Cash, Tech & Packing', text: 'Pack light jacket / sweater for mountains', note: 'Ruta de las Flores & Cerro Verde (70s°F day / 50s°F night)', done: false },
+              { id: 'pt12', group: 'Cash, Tech & Packing', text: 'Pack water shoes, high-SPF sunscreen & bug spray', note: 'Or grab during Day 2 supermarket run', done: false },
+              { id: 'pt13', group: 'Cash, Tech & Packing', text: 'Day 2 Supermarket run (Súper Selectos / Walmart)', note: 'Two 1-gal water jugs for trunk, electrolytes & snacks', done: false }
+            ],
+            places: [
+              // San Salvador & Central
+              { id: 'pl1', group: 'San Salvador & Central', text: 'Palacio Nacional', note: 'Centro Histórico, San Salvador ($5 cash, Closed Mon)', q: 'Palacio Nacional de El Salvador', done: false },
+              { id: 'pl2', group: 'San Salvador & Central', text: 'Iglesia El Rosario', note: 'Centro Histórico — rainbow stained-glass interior', q: 'Iglesia El Rosario, San Salvador', done: false },
+              { id: 'pl3', group: 'San Salvador & Central', text: 'BINAES (National Library)', note: 'Centro Histórico — 24/7 glass library & views', q: 'BINAES, San Salvador', done: false },
+              { id: 'pl4', group: 'San Salvador & Central', text: 'Plaza Libertad, Metropolitan Cathedral & National Theater', note: 'Centro Histórico, San Salvador', q: 'Plaza Libertad, San Salvador', done: false },
+              { id: 'pl5', group: 'San Salvador & Central', text: 'El Boquerón National Park', note: 'San Salvador Volcano ($2 entry + $1 parking)', q: 'Parque Nacional El Boqueron, El Salvador', done: false },
+              { id: 'pl6', group: 'San Salvador & Central', text: 'Puerta del Diablo', note: 'Panchimalco / Planes de Renderos', q: 'Puerta del Diablo, El Salvador', done: false },
+              { id: 'pl7', group: 'San Salvador & Central', text: 'Panchimalco & Planes de Renderos', note: 'South of San Salvador', q: 'Planes de Renderos, El Salvador', done: false },
+              { id: 'pl8', group: 'San Salvador & Central', text: 'Suchitoto (Santa Lucía Church, Indigo Workshops, Galleries)', note: 'Colonial town NE of San Salvador', q: 'Suchitoto, El Salvador', done: false },
+              { id: 'pl9', group: 'San Salvador & Central', text: 'Lake Suchitlán Boat Ride', note: 'Suchitoto', q: 'Lago Suchitlan, Suchitoto', done: false },
+              { id: 'pl10', group: 'San Salvador & Central', text: 'Lake Ilopango Overlook (Optional)', note: 'Southeast of San Salvador', q: 'Lago de Ilopango, El Salvador', done: false },
+
+              // Western Highlands & Lake Coatepeque
+              { id: 'pl11', group: 'Western Highlands & Lake Coatepeque', text: 'Juayúa (Black Christ Church & Festival del Cristo Negro)', note: 'Ruta de las Flores', q: 'Juayua, El Salvador', done: false },
+              { id: 'pl12', group: 'Western Highlands & Lake Coatepeque', text: 'Salcoatitán (350-Year-Old Ceiba Tree & Plaza — Optional)', note: 'Ruta de las Flores quick stop', q: 'Salcoatitan, El Salvador', done: false },
+              { id: 'pl13', group: 'Western Highlands & Lake Coatepeque', text: 'Termales de Santa Teresa (Thermal Pools & Mud Baths)', note: 'Ahuachapán', q: 'Termales de Santa Teresa, Ahuachapan', done: false },
+              { id: 'pl14', group: 'Western Highlands & Lake Coatepeque', text: 'Concepción de Ataco (Murals, Artisan Shops & Mirador de la Cruz)', note: 'Ruta de las Flores', q: 'Concepcion de Ataco, El Salvador', done: false },
+              { id: 'pl15', group: 'Western Highlands & Lake Coatepeque', text: 'El Carmen Estate Coffee Tour (Optional)', note: 'Concepción de Ataco', q: 'El Carmen Estate, Ataco, El Salvador', done: false },
+              { id: 'pl16', group: 'Western Highlands & Lake Coatepeque', text: 'Café Albania (Rainbow Slide, Bike Zipline, Labyrinth, Mirror Maze)', note: 'Apaneca (~$5 redeemable entry)', q: 'Cafe Albania, Apaneca, El Salvador', done: false },
+              { id: 'pl17', group: 'Western Highlands & Lake Coatepeque', text: 'Laguna Verde ATV / Dune Buggy Tour', note: 'Apaneca (~$35/pp, book at main square)', q: 'Laguna Verde, Apaneca, El Salvador', done: false },
+              { id: 'pl18', group: 'Western Highlands & Lake Coatepeque', text: 'Cerro Verde National Park (Cloud-Forest Trails & Volcano Views)', note: 'Santa Ana / Sonsonate ($3 + $1 parking)', q: 'Parque Nacional Cerro Verde, El Salvador', done: false },
+              { id: 'pl19', group: 'Western Highlands & Lake Coatepeque', text: 'Lake Coatepeque Water Activities (Kayak, Jet Ski, Teopan Island Boat Tour)', note: 'Lake Coatepeque', q: 'Lago de Coatepeque, El Salvador', done: false },
+              { id: 'pl20', group: 'Western Highlands & Lake Coatepeque', text: 'Santa Ana Cathedral', note: 'Santa Ana City', q: 'Catedral de Santa Ana, El Salvador', done: false },
+              { id: 'pl21', group: 'Western Highlands & Lake Coatepeque', text: 'National Theater of Santa Ana', note: 'Santa Ana City', q: 'Teatro Nacional de Santa Ana, El Salvador', done: false },
+              { id: 'pl22', group: 'Western Highlands & Lake Coatepeque', text: 'Parque Libertad', note: 'Santa Ana City', q: 'Parque Libertad, Santa Ana, El Salvador', done: false },
+              { id: 'pl23', group: 'Western Highlands & Lake Coatepeque', text: 'Tazumal Mayan Ruins (Optional)', note: 'Chalchuapa (20-min add-on from Santa Ana)', q: 'Tazumal, Chalchuapa, El Salvador', done: false },
+
+              // The Coast
+              { id: 'pl24', group: 'The Coast (Surf City & La Libertad)', text: 'Puerto de La Libertad (Malecón & Pier)', note: 'La Libertad Coast', q: 'Malecon Puerto de La Libertad, El Salvador', done: false },
+              { id: 'pl25', group: 'The Coast (Surf City & La Libertad)', text: 'Hotel Los Farallones (Beach Club Day Pass)', note: 'El Sunzal / La Libertad ($50/pp w/ $15 F&B)', q: 'Hotel Los Farallones, La Libertad, El Salvador', done: false },
+              { id: 'pl26', group: 'The Coast (Surf City & La Libertad)', text: 'El Tunco (Sunset & Beach Lanes)', note: 'Surf City, La Libertad', q: 'Playa El Tunco, El Salvador', done: false },
+              { id: 'pl27', group: 'The Coast (Surf City & La Libertad)', text: 'El Zonte (Bitcoin Beach)', note: 'Surf City, La Libertad', q: 'Playa El Zonte, El Salvador', done: false },
+              { id: 'pl28', group: 'The Coast (Surf City & La Libertad)', text: 'NAWi Beach House (Adults-Only Day Pass — Optional)', note: 'Playa Mizata ($45/pp — online advance only)', q: 'NAWi Beach House, Playa Mizata, El Salvador', done: false }
+            ],
+            eat: [
+              // Restaurants, Cafés & Nightlife
+              { id: 'e1', group: 'Restaurants, Cafés & Nightlife', text: 'El Xolo (Reserve ahead)', note: 'Zona Rosa / San Benito — ancestral tasting menu', q: 'El Xolo, San Salvador', done: false },
+              { id: 'e2', group: 'Restaurants, Cafés & Nightlife', text: 'Alter', note: 'Zona Rosa / San Benito, San Salvador', q: 'Alter, San Salvador', done: false },
+              { id: 'e3', group: 'Restaurants, Cafés & Nightlife', text: 'Monarca', note: 'Zona Rosa / San Benito, San Salvador', q: 'Monarca, San Salvador', done: false },
+              { id: 'e4', group: 'Restaurants, Cafés & Nightlife', text: 'Casa Fuego', note: 'Zona Rosa / San Benito, San Salvador', q: 'Casa Fuego, San Salvador', done: false },
+              { id: 'e5', group: 'Restaurants, Cafés & Nightlife', text: 'Brutto', note: 'Zona Rosa / San Benito, San Salvador', q: 'Brutto, San Salvador', done: false },
+              { id: 'e6', group: 'Restaurants, Cafés & Nightlife', text: 'Lobby Gastrobar', note: 'Zona Rosa / San Benito, San Salvador', q: 'Lobby Gastrobar, San Salvador', done: false },
+              { id: 'e7', group: 'Restaurants, Cafés & Nightlife', text: 'Nómada (Speakeasy)', note: 'Zona Rosa / San Benito, San Salvador', q: 'Nomada, San Salvador', done: false },
+              { id: 'e8', group: 'Restaurants, Cafés & Nightlife', text: 'Squirrel Eye Brewing', note: 'Zona Rosa / San Benito, San Salvador', q: 'Squirrel Eye Brewing, San Salvador', done: false },
+              { id: 'e9', group: 'Restaurants, Cafés & Nightlife', text: 'Republik (Live Music / Lounge)', note: 'Zona Rosa / San Benito (~$10 cover, dress code)', q: 'Republik, San Salvador', done: false },
+              { id: 'e10', group: 'Restaurants, Cafés & Nightlife', text: 'Paseo El Carmen (Bars & Dining Strip)', note: 'Santa Tecla', q: 'Paseo El Carmen, Santa Tecla', done: false },
+              { id: 'e11', group: 'Restaurants, Cafés & Nightlife', text: 'Picnic Steakhouse (Dining & Rainbow Slide)', note: 'El Boquerón, San Salvador', q: 'Picnic Steakhouse El Boqueron', done: false },
+              { id: 'e12', group: 'Restaurants, Cafés & Nightlife', text: 'Casa 1800 Cerro Verde', note: 'Cerro Verde National Park', q: 'Casa 1800 Cerro Verde, El Salvador', done: false },
+              { id: 'e13', group: 'Restaurants, Cafés & Nightlife', text: 'Casa 1800 Suchitoto', note: 'Suchitoto (panoramic lake views)', q: 'Casa 1800 Suchitoto, El Salvador', done: false },
+              { id: 'e14', group: 'Restaurants, Cafés & Nightlife', text: 'Cardedeu Bistro / Lakeside Seafood', note: 'Lake Coatepeque', q: 'Cardedeu Residence, Lago de Coatepeque', done: false },
+
+              // Food & Artisan Markets
+              { id: 'm1', group: 'Food & Artisan Markets', text: 'Mercado San Miguelito', note: 'San Salvador — rebuilt 4-level market & food terrace', q: 'Mercado San Miguelito, San Salvador', done: false },
+              { id: 'm2', group: 'Food & Artisan Markets', text: 'Mercado Nacional de Artesanías', note: 'San Salvador — indigo textiles & local crafts', q: 'Mercado Nacional de Artesanias, San Salvador', done: false },
+              { id: 'm3', group: 'Food & Artisan Markets', text: 'Santa Tecla Central Market (Mercado Municipal)', note: 'Santa Tecla', q: 'Mercado Municipal de Santa Tecla', done: false },
+              { id: 'm4', group: 'Food & Artisan Markets', text: 'Feria Gastronómica (Weekend Food Festival)', note: 'Juayúa (Sat/Sun, cash only)', q: 'Juayua, El Salvador', done: false },
+              { id: 'm5', group: 'Food & Artisan Markets', text: 'Puerto de La Libertad Fish Market', note: 'La Libertad Coast', q: 'Mercado del Mar, Puerto de La Libertad', done: false }
+            ],
+            foods: [
+              { id: 'f1', group: 'Traditional Foods & Drinks', text: 'Pupusas (Revueltas, Queso con Loroco)', note: 'Planes de Renderos, Mercado San Miguelito, or Juayúa Feria Gastronómica', done: false },
+              { id: 'f2', group: 'Traditional Foods & Drinks', text: 'Yuca Frita con Chicharrón & Curtido', note: 'Mercado San Miguelito or Juayúa Feria Gastronómica', done: false },
+              { id: 'f3', group: 'Traditional Foods & Drinks', text: 'Elote Loco', note: 'Juayúa Feria Gastronómica, Paseo El Carmen, or street stalls', done: false },
+              { id: 'f4', group: 'Traditional Foods & Drinks', text: 'Atol de Elote', note: 'Mercado San Miguelito or Planes de Renderos', done: false },
+              { id: 'f5', group: 'Traditional Foods & Drinks', text: 'Horchata de Morro', note: 'Mercado San Miguelito or local pupuserías', done: false },
+              { id: 'f6', group: 'Traditional Foods & Drinks', text: 'Fresh Ceviche / Cóctel de Conchas', note: 'Puerto de La Libertad Fish Market or Lake Coatepeque', done: false },
+              { id: 'f7', group: 'Traditional Foods & Drinks', text: 'Tamales', note: 'Mercado San Miguelito or Santa Tecla Central Market', done: false },
+              { id: 'f8', group: 'Traditional Foods & Drinks', text: 'Highland Specialty Coffee', note: 'Apaneca, Concepción de Ataco (El Carmen Estate), or Casa 1800', done: false }
+            ],
+            malls: [
+              { id: 'mp1', group: 'Malls (Centros Comerciales) & Prep', text: 'Multiplaza', note: 'Santa Elena / Antiguo Cuscatlán', q: 'Multiplaza, Antiguo Cuscatlan, El Salvador', done: false },
+              { id: 'mp2', group: 'Malls (Centros Comerciales) & Prep', text: 'La Gran Vía', note: 'Santa Elena / Antiguo Cuscatlán (open-air dining)', q: 'La Gran Via, Antiguo Cuscatlan, El Salvador', done: false },
+              { id: 'mp3', group: 'Malls (Centros Comerciales) & Prep', text: 'Millennium Plaza', note: 'Colonia Escalón, San Salvador', q: 'Millennium Plaza, San Salvador', done: false },
+              { id: 'mp4', group: 'Malls (Centros Comerciales) & Prep', text: 'Galerías Escalón', note: 'Colonia Escalón, San Salvador', q: 'Galerias Escalon, San Salvador', done: false },
+              { id: 'mp5', group: 'Malls (Centros Comerciales) & Prep', text: 'Bambu City Center', note: 'Zona Rosa / San Benito, San Salvador', q: 'Bambu City Center, San Salvador', done: false },
+              { id: 'mp6', group: 'Malls (Centros Comerciales) & Prep', text: 'Plaza Futura (WTC)', note: 'Colonia Escalón, San Salvador', q: 'Plaza Futura, San Salvador', done: false },
+              { id: 'mp7', group: 'Malls (Centros Comerciales) & Prep', text: 'Súper Selectos / Walmart (Road-Trip Prep Run)', note: 'San Benito / Santa Elena — water jugs, snacks & supplies', q: 'Super Selectos San Benito, San Salvador', done: false }
+            ]
+          }
+        };
+      }
+
+      /* Load State */
+      let state = (() => {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return getDefaultState();
+      })();
+
+      let activeTab = 'itinerary';
+      let activePartFilter = 'all';
+      let activeDay = 1;
+      let activeListCat = 'pretrip';
+      let listSearchQuery = '';
+      let toastTimer = null;
+
+      function saveState(msg = 'Saved') {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (msg) showToast(msg);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (e) { return false; }
+      }
+
+      /* ========================================================================
+         3. THEME, AMBIENT GLOW & NETWORK STATUS
+         ======================================================================== */
+      const themeBtn = document.getElementById('theme-btn');
+      const themeMeta = document.getElementById('theme-color-meta');
+      const SUN_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+      const MOON_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+      function applyTheme(t) {
+        state.theme = t;
+        document.documentElement.setAttribute('data-theme', t);
+        themeBtn.innerHTML = t === 'dark' ? SUN_ICON : MOON_ICON;
+        themeMeta.setAttribute('content', t === 'dark' ? '#07090F' : '#F1F5F9');
+      }
+
+      function applyAmbientPart(partKey) {
+        document.documentElement.setAttribute('data-part', partKey || 'p1');
+      }
+
+      applyTheme(state.theme || 'dark');
+      themeBtn.addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+        saveState(state.theme === 'dark' ? 'Dark Mode' : 'Light Mode');
+      });
+
+      function updateNet() {
+        const on = navigator.onLine;
+        document.getElementById('net-pill').classList.toggle('offline', !on);
+        document.getElementById('net-text').textContent = on ? 'Online' : 'Offline';
+      }
+      window.addEventListener('online', updateNet);
+      window.addEventListener('offline', updateNet);
+      updateNet();
+
+      // Header SOS Button -> Slide-up Quick Dial Drawer
+      document.getElementById('sos-btn').addEventListener('click', openSosSheet);
+
+      /* ========================================================================
+         4. SLIDE-UP IOS BOTTOM SHEET
+         ======================================================================== */
+      const sheetBackdrop = document.getElementById('sheet-backdrop');
+      const sheetTitle = document.getElementById('sheet-title');
+      const sheetBody = document.getElementById('sheet-body');
+
+      function openSheet(title, html) {
+        sheetTitle.textContent = title;
+        sheetBody.innerHTML = html;
+        sheetBackdrop.classList.add('open');
+      }
+      function closeSheet() { sheetBackdrop.classList.remove('open'); }
+
+      document.getElementById('sheet-close').addEventListener('click', closeSheet);
+      sheetBackdrop.addEventListener('click', (e) => { if (e.target === sheetBackdrop) closeSheet(); });
+
+      /* ========================================================================
+         5. BOTTOM TAB NAVIGATION
+         ======================================================================== */
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${activeTab}`));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      /* ========================================================================
+         6. TAB 1: ITINERARY (PART FILTERS, DAY STRIP, BENTO & CRUD)
+         ======================================================================== */
+      document.querySelectorAll('#part-filter-strip .part-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activePartFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('#part-filter-strip .part-chip').forEach((c) => c.classList.toggle('active', c === chip));
+          const filtered = activePartFilter === 'all' ? state.itinerary : state.itinerary.filter((d) => d.part === activePartFilter);
+          if (filtered.length && !filtered.some((d) => d.day === activeDay)) {
+            activeDay = filtered[0].day;
+          }
+          renderItinerary();
+        });
+      });
+
+      function renderItinerary() {
+        const filteredDays = activePartFilter === 'all'
+          ? state.itinerary
+          : state.itinerary.filter((d) => d.part === activePartFilter);
+
+        const dayObj = state.itinerary.find((d) => d.day === activeDay) || filteredDays[0] || state.itinerary[0];
+        activeDay = dayObj.day;
+        applyAmbientPart(dayObj.part);
+
+        // Day Strip
+        const stripEl = document.getElementById('day-strip');
+        stripEl.innerHTML = filteredDays.map((d) => `
+          <button class="day-pill ${d.day === activeDay ? 'active' : ''}" data-day="${d.day}">
+            <div class="dp-top">
+              <span class="dp-dot dot-${d.part}"></span>
+              <span class="dp-num">D${d.day}</span>
+            </div>
+            <span class="dp-date">${d.date}</span>
+          </button>
+        `).join('');
+
+        stripEl.querySelectorAll('.day-pill').forEach((p) => {
+          p.addEventListener('click', () => {
+            activeDay = Number(p.getAttribute('data-day'));
+            renderItinerary();
+          });
+        });
+
+        const activePill = stripEl.querySelector('.day-pill.active');
+        if (activePill) activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+        // Stops HTML
+        const partInfo = PART_META[dayObj.part] || PART_META.p1;
+        const stopsHTML = dayObj.stops.length === 0
+          ? `<div class="glass-card empty-state">No stops yet for Day ${dayObj.day}. Tap <strong>+ Add Stop</strong> above to add one.</div>`
+          : dayObj.stops.map((s, idx) => `
+            <div class="stop-card">
+              <div class="stop-top">
+                <div class="stop-badges">
+                  ${s.time ? `<span class="pill pill-time">${esc(s.time)}</span>` : ''}
+                  ${s.drive ? `<span class="pill pill-drive">🚗 ${esc(s.drive)}</span>` : ''}
+                  ${s.tag ? `<span class="pill pill-tag">${esc(s.tag)}</span>` : ''}
+                </div>
+                <div class="stop-controls">
+                  <button class="ctrl-btn" data-up="${idx}" ${idx === 0 ? 'disabled style="opacity:0.3"' : ''} aria-label="Move up">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                  </button>
+                  <button class="ctrl-btn" data-down="${idx}" ${idx === dayObj.stops.length - 1 ? 'disabled style="opacity:0.3"' : ''} aria-label="Move down">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <button class="ctrl-btn" data-edit="${s.id}" aria-label="Edit stop">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  </button>
+                  <button class="ctrl-btn del" data-del="${s.id}" aria-label="Delete stop">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="stop-title">${esc(s.title)}</div>
+              ${s.notes ? `<div class="stop-notes">${esc(s.notes)}</div>` : ''}
+              <div class="map-row">
+                <a class="map-btn map-btn-g" href="${gmapsSearch(s.gmaps || s.title)}" target="_blank" rel="noopener">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Google Maps
+                </a>
+                <a class="map-btn map-btn-w" href="${wazeSearch(s.waze || s.gmaps || s.title)}" target="_blank" rel="noopener">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                  Waze
+                </a>
+              </div>
+            </div>
+          `).join('');
+
+        const contentEl = document.getElementById('itinerary-content');
+        const sun = getSunsetInfo(dayObj.sunset);
+        const planBList = dayObj.planB || [];
+
+        contentEl.innerHTML = `
+          <div class="bento-hero">
+            <div class="bento-hero-top">
+              <span class="part-badge">${esc(partInfo.label)}</span>
+              <button class="btn-glass" style="padding: 4px 10px; font-size: 11.5px;" id="edit-day-btn">Edit Day</button>
+            </div>
+            <div class="day-main-title">Day ${dayObj.day}: ${esc(dayObj.title)}</div>
+            <div class="day-sub-date">${dayObj.dow}, ${dayObj.date}, 2027 · ${dayObj.stops.length} stop${dayObj.stops.length === 1 ? '' : 's'}</div>
+          </div>
+
+          <div class="bento-stats-3">
+            <div class="bento-stat">
+              <div class="bs-k">Overnight</div>
+              <div class="bs-v">${esc(dayObj.overnight)}</div>
+            </div>
+            <div class="bento-stat">
+              <div class="bs-k">Total Driving</div>
+              <div class="bs-v">🚗 ${esc(dayObj.driving || 'Local')}</div>
+            </div>
+            <div class="bento-stat">
+              <div class="bs-k">Travelers</div>
+              <div class="bs-v">${esc(dayObj.travelers)}</div>
+            </div>
+          </div>
+
+          <!-- Golden Hour & Beat the Dark Sunset Widget -->
+          <div class="sunset-widget">
+            <div class="sw-left">
+              <div class="sw-label">🌅 Beat the Dark · ${dayObj.date} Sunset</div>
+              <div class="sw-times">${sun.sunsetLabel} <span>· Golden Hr ${sun.goldenLabel}</span></div>
+            </div>
+            <div class="sw-live ${sun.isDark ? 'dark' : ''}" id="sunset-live-pill">${sun.liveText}</div>
+          </div>
+
+          <!-- One-Tap Plan B Swap Drawer Button -->
+          <button class="planb-btn" id="open-planb-btn">
+            <span>⚡ Too Tired / Windy / Traffic? — Plan B</span>
+            <span class="planb-count">${planBList.length} backup${planBList.length === 1 ? '' : 's'} ›</span>
+          </button>
+
+          <div class="action-bar">
+            <div class="day-nav-group">
+              <button class="btn-glass" id="prev-day-btn" ${activeDay <= 1 ? 'disabled' : ''}>← Prev</button>
+              <button class="btn-glass" id="next-day-btn" ${activeDay >= state.itinerary.length ? 'disabled' : ''}>Next →</button>
+            </div>
+            <button class="btn-accent" id="add-stop-btn">+ Add Stop</button>
+          </div>
+
+          <div id="stops-list">${stopsHTML}</div>
+
+          <div class="glass-card" style="margin-top: 14px;">
+            <div class="part-badge" style="margin-bottom: 8px;">My Day ${dayObj.day} Notes (Auto-Saved Offline)</div>
+            <textarea id="day-notes-ta" placeholder="Add confirmation numbers, restaurant notes, or reminders...">${esc(dayObj.notes || '')}</textarea>
+          </div>
+        `;
+
+        // Event bindings
+        document.getElementById('prev-day-btn').addEventListener('click', () => { if (activeDay > 1) { activeDay--; renderItinerary(); } });
+        document.getElementById('next-day-btn').addEventListener('click', () => { if (activeDay < state.itinerary.length) { activeDay++; renderItinerary(); } });
+        document.getElementById('add-stop-btn').addEventListener('click', () => openStopSheet(dayObj, null));
+        document.getElementById('edit-day-btn').addEventListener('click', () => openDaySheet(dayObj));
+        document.getElementById('open-planb-btn').addEventListener('click', () => openPlanBSheet(dayObj));
+
+        contentEl.querySelectorAll('[data-up]').forEach((b) => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-up'));
+          if (i > 0) { [dayObj.stops[i - 1], dayObj.stops[i]] = [dayObj.stops[i], dayObj.stops[i - 1]]; saveState('Reordered'); renderItinerary(); }
+        }));
+        contentEl.querySelectorAll('[data-down]').forEach((b) => b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-down'));
+          if (i < dayObj.stops.length - 1) { [dayObj.stops[i + 1], dayObj.stops[i]] = [dayObj.stops[i], dayObj.stops[i + 1]]; saveState('Reordered'); renderItinerary(); }
+        }));
+        contentEl.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => {
+          const s = dayObj.stops.find((x) => x.id === b.getAttribute('data-edit'));
+          if (s) openStopSheet(dayObj, s);
+        }));
+        contentEl.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => {
+          const id = b.getAttribute('data-del');
+          dayObj.stops = dayObj.stops.filter((x) => x.id !== id);
+          saveState('Stop deleted');
+          renderItinerary();
+        }));
+
+        const ta = document.getElementById('day-notes-ta');
+        let timer;
+        ta.addEventListener('input', () => {
+          dayObj.notes = ta.value;
+          clearTimeout(timer);
+          timer = setTimeout(() => saveState('Note saved'), 600);
+        });
+      }
+
+      function openDaySheet(dayObj) {
+        openSheet(`Edit Day ${dayObj.day}`, `
+          <div class="form-group"><label>Day Title</label><input type="text" id="sh-d-title" value="${esc(dayObj.title)}" /></div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Trip Part</label>
+              <select id="sh-d-part">
+                <option value="p1" ${dayObj.part === 'p1' ? 'selected' : ''}>Part 1: San Salvador</option>
+                <option value="p2" ${dayObj.part === 'p2' ? 'selected' : ''}>Part 2: West &amp; Lake</option>
+                <option value="p3" ${dayObj.part === 'p3' ? 'selected' : ''}>Part 3: Coast &amp; Finale</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Travelers</label><input type="text" id="sh-d-trav" value="${esc(dayObj.travelers)}" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label>Overnight Base</label><input type="text" id="sh-d-over" value="${esc(dayObj.overnight)}" /></div>
+            <div class="form-group"><label>Total Driving</label><input type="text" id="sh-d-drv" value="${esc(dayObj.driving)}" /></div>
+          </div>
+          <div class="sheet-actions">
+            <button class="btn-sheet-cancel" id="sh-cancel">Cancel</button>
+            <button class="btn-sheet-save" id="sh-save">Save Day</button>
+          </div>
+        `);
+        document.getElementById('sh-cancel').addEventListener('click', closeSheet);
+        document.getElementById('sh-save').addEventListener('click', () => {
+          dayObj.title = document.getElementById('sh-d-title').value.trim() || dayObj.title;
+          dayObj.part = document.getElementById('sh-d-part').value;
+          dayObj.travelers = document.getElementById('sh-d-trav').value.trim();
+          dayObj.overnight = document.getElementById('sh-d-over').value.trim();
+          dayObj.driving = document.getElementById('sh-d-drv').value.trim();
+          saveState('Day updated');
+          closeSheet();
+          renderItinerary();
+        });
+      }
+
+      function openStopSheet(dayObj, stop) {
+        const isEdit = Boolean(stop);
+        openSheet(isEdit ? 'Edit Stop' : `Add Stop · Day ${dayObj.day}`, `
+          <div class="form-row-2">
+            <div class="form-group"><label>Time</label><input type="text" id="sh-s-time" value="${esc(stop ? stop.time : '')}" placeholder="e.g. 09:00 AM" /></div>
+            <div class="form-group"><label>Drive Badge</label><input type="text" id="sh-s-drive" value="${esc(stop ? stop.drive : '')}" placeholder="e.g. ~45 min" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label>Title</label><input type="text" id="sh-s-title" value="${esc(stop ? stop.title : '')}" placeholder="Stop name" /></div>
+            <div class="form-group"><label>Category / Tag</label><input type="text" id="sh-s-tag" value="${esc(stop ? stop.tag : '')}" placeholder="e.g. Dinner, Nature" /></div>
+          </div>
+          <div class="form-group"><label>Detailed Notes</label><textarea id="sh-s-notes" placeholder="Bullet points, prices, hours, tips...">${esc(stop ? stop.notes : '')}</textarea></div>
+          <div class="form-row-2">
+            <div class="form-group"><label>Google Maps Query</label><input type="text" id="sh-s-gm" value="${esc(stop ? stop.gmaps : '')}" placeholder="Place or address" /></div>
+            <div class="form-group"><label>Waze Query</label><input type="text" id="sh-s-wz" value="${esc(stop ? stop.waze : '')}" placeholder="Place or address" /></div>
+          </div>
+          <div class="sheet-actions">
+            <button class="btn-sheet-cancel" id="sh-cancel">Cancel</button>
+            <button class="btn-sheet-save" id="sh-save">${isEdit ? 'Save Changes' : 'Add Stop'}</button>
+          </div>
+          ${isEdit ? `<button class="btn-sheet-delete" id="sh-del">Delete Stop</button>` : ''}
+        `);
+        document.getElementById('sh-cancel').addEventListener('click', closeSheet);
+        document.getElementById('sh-save').addEventListener('click', () => {
+          const title = document.getElementById('sh-s-title').value.trim();
+          if (!title) return;
+          const gm = document.getElementById('sh-s-gm').value.trim() || title;
+          const payload = {
+            id: isEdit ? stop.id : 'st_' + Date.now(),
+            time: document.getElementById('sh-s-time').value.trim(),
+            drive: document.getElementById('sh-s-drive').value.trim(),
+            tag: document.getElementById('sh-s-tag').value.trim(),
+            title,
+            notes: document.getElementById('sh-s-notes').value.trim(),
+            gmaps: gm,
+            waze: document.getElementById('sh-s-wz').value.trim() || gm
+          };
+          if (isEdit) Object.assign(stop, payload);
+          else dayObj.stops.push(payload);
+          saveState(isEdit ? 'Stop updated' : 'Stop added');
+          closeSheet();
+          renderItinerary();
+        });
+        if (isEdit) {
+          document.getElementById('sh-del').addEventListener('click', () => {
+            dayObj.stops = dayObj.stops.filter((x) => x.id !== stop.id);
+            saveState('Stop deleted');
+            closeSheet();
+            renderItinerary();
+          });
+        }
+      }
+
+      /* ========================================================================
+         6B. ONE-TAP "PLAN B" SWAP DRAWER (FULLY EDITABLE)
+         ======================================================================== */
+      function openPlanBSheet(dayObj) {
+        if (!dayObj.planB) dayObj.planB = [];
+        const itemsHTML = dayObj.planB.length === 0
+          ? `<div class="empty-state" style="padding: 18px 8px;">No Plan B backups yet for Day ${dayObj.day}. Tap <strong>+ Add Backup</strong> below.</div>`
+          : dayObj.planB.map((pb) => `
+            <div class="planb-card">
+              <div class="planb-head">
+                <div>
+                  ${pb.tag ? `<span class="pill pill-tag" style="margin-bottom: 5px;">${esc(pb.tag)}</span>` : ''}
+                  <div class="stop-title" style="margin-bottom: 3px;">${esc(pb.title)}</div>
+                </div>
+                <div class="stop-controls">
+                  <button class="ctrl-btn" data-pb-edit="${pb.id}" aria-label="Edit backup">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  </button>
+                  <button class="ctrl-btn del" data-pb-del="${pb.id}" aria-label="Delete backup">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+              </div>
+              ${pb.note ? `<div class="stop-notes" style="margin-bottom: 8px;">${esc(pb.note)}</div>` : ''}
+              <div class="map-row">
+                <a class="map-btn map-btn-g" href="${gmapsSearch(pb.q || pb.title + ', El Salvador')}" target="_blank" rel="noopener">Google Maps</a>
+                <a class="map-btn map-btn-w" href="${wazeSearch(pb.q || pb.title + ', El Salvador')}" target="_blank" rel="noopener">Waze</a>
+              </div>
+            </div>
+          `).join('');
+
+        openSheet(`⚡ Plan B · Day ${dayObj.day}`, `
+          <div class="page-sub" style="margin-bottom: 12px;">Pre-vetted backups for ${esc(dayObj.overnight)} — tap Edit or add your own.</div>
+          ${itemsHTML}
+          <div class="sheet-actions">
+            <button class="btn-sheet-cancel" id="pb-close">Done</button>
+            <button class="btn-sheet-save" id="pb-add">+ Add Backup</button>
+          </div>
+        `);
+
+        document.getElementById('pb-close').addEventListener('click', closeSheet);
+        document.getElementById('pb-add').addEventListener('click', () => openPlanBEditSheet(dayObj, null));
+        sheetBody.querySelectorAll('[data-pb-edit]').forEach((b) => b.addEventListener('click', () => {
+          const pb = dayObj.planB.find((x) => x.id === b.getAttribute('data-pb-edit'));
+          if (pb) openPlanBEditSheet(dayObj, pb);
+        }));
+        sheetBody.querySelectorAll('[data-pb-del]').forEach((b) => b.addEventListener('click', () => {
+          const id = b.getAttribute('data-pb-del');
+          dayObj.planB = dayObj.planB.filter((x) => x.id !== id);
+          saveState('Backup removed');
+          renderItinerary();
+          openPlanBSheet(dayObj);
+        }));
+      }
+
+      function openPlanBEditSheet(dayObj, pb) {
+        const isEdit = Boolean(pb);
+        openSheet(isEdit ? 'Edit Plan B Backup' : `Add Plan B · Day ${dayObj.day}`, `
+          <div class="form-row-2">
+            <div class="form-group"><label>Title</label><input type="text" id="sh-pb-title" value="${esc(pb ? pb.title : '')}" placeholder="e.g. Lake Ilopango" /></div>
+            <div class="form-group"><label>Tag</label><input type="text" id="sh-pb-tag" value="${esc(pb ? pb.tag : '')}" placeholder="e.g. Traffic, Tired" /></div>
+          </div>
+          <div class="form-group"><label>Details / Why It Works</label><textarea id="sh-pb-note" placeholder="Quick description...">${esc(pb ? pb.note : '')}</textarea></div>
+          <div class="form-group"><label>Google Maps / Waze Query</label><input type="text" id="sh-pb-q" value="${esc(pb ? pb.q : '')}" placeholder="Place name or address" /></div>
+          <div class="sheet-actions">
+            <button class="btn-sheet-cancel" id="sh-pb-back">Back</button>
+            <button class="btn-sheet-save" id="sh-pb-save">${isEdit ? 'Save Backup' : 'Add Backup'}</button>
+          </div>
+        `);
+        document.getElementById('sh-pb-back').addEventListener('click', () => openPlanBSheet(dayObj));
+        document.getElementById('sh-pb-save').addEventListener('click', () => {
+          const title = document.getElementById('sh-pb-title').value.trim();
+          if (!title) return;
+          const payload = {
+            id: isEdit ? pb.id : 'pb_' + Date.now(),
+            title,
+            tag: document.getElementById('sh-pb-tag').value.trim(),
+            note: document.getElementById('sh-pb-note').value.trim(),
+            q: document.getElementById('sh-pb-q').value.trim() || title + ', El Salvador'
+          };
+          if (isEdit) Object.assign(pb, payload);
+          else dayObj.planB.push(payload);
+          saveState(isEdit ? 'Backup updated' : 'Backup added');
+          renderItinerary();
+          openPlanBSheet(dayObj);
+        });
+      }
+
+      /* ========================================================================
+         7. TAB 2: ROUTE TIMELINE
+         ======================================================================== */
+      function renderRoute() {
+        const el = document.getElementById('route-timeline');
+        el.innerHTML = state.route.map((leg, idx) => {
+          const meta = PART_META[leg.part] || PART_META.p1;
+          const prev = idx > 0 ? state.route[idx - 1] : null;
+          const dirHref = prev ? gmapsDir(prev.query || prev.name, leg.query || leg.name) : gmapsSearch(leg.query || leg.name);
+          return `
+            <div class="tl-node">
+              <div class="tl-dot" style="background: ${meta.color}; color: ${meta.color};"></div>
+              <div class="glass-card" style="margin-bottom: 4px;">
+                <div class="tl-card-head">
+                  <div>
+                    <div class="tl-stage" style="color: ${meta.color};">${esc(leg.stage)}</div>
+                    <div class="tl-name">${esc(leg.name)}</div>
+                  </div>
+                  <button class="ctrl-btn" data-edit-leg="${leg.id}" aria-label="Edit leg">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  </button>
+                </div>
+                ${leg.note ? `<div class="tl-note">${esc(leg.note)}</div>` : ''}
+                <div class="map-row">
+                  <a class="map-btn map-btn-g" href="${dirHref}" target="_blank" rel="noopener">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                    ${prev ? 'Directions from Prev' : 'Open in Maps'}
+                  </a>
+                </div>
+              </div>
+              ${leg.driveToNext ? `<div class="tl-connector"><div class="tl-drive-pill">🚗 ${esc(leg.driveToNext)}</div></div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-edit-leg]').forEach((b) => b.addEventListener('click', () => {
+          const leg = state.route.find((r) => r.id === b.getAttribute('data-edit-leg'));
+          if (leg) openLegSheet(leg);
+        }));
+      }
+
+      document.getElementById('add-leg-btn').addEventListener('click', () => openLegSheet(null));
+
+      function openLegSheet(leg) {
+        const isEdit = Boolean(leg);
+        openSheet(isEdit ? 'Edit Route Leg' : 'Add Route Leg', `
+          <div class="form-group"><label>Location Name</label><input type="text" id="sh-l-name" value="${esc(leg ? leg.name : '')}" /></div>
+          <div class="form-row-2">
+            <div class="form-group"><label>Stage / Dates</label><input type="text" id="sh-l-stage" value="${esc(leg ? leg.stage : '')}" /></div>
+            <div class="form-group">
+              <label>Trip Part</label>
+              <select id="sh-l-part">
+                <option value="p1" ${(!leg || leg.part === 'p1') ? 'selected' : ''}>Part 1 (Indigo)</option>
+                <option value="p2" ${(leg && leg.part === 'p2') ? 'selected' : ''}>Part 2 (Emerald)</option>
+                <option value="p3" ${(leg && leg.part === 'p3') ? 'selected' : ''}>Part 3 (Cyan)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Drive Time to Next Stop</label><input type="text" id="sh-l-drv" value="${esc(leg ? leg.driveToNext : '')}" placeholder="e.g. ~50 min E" /></div>
+          <div class="form-group"><label>Notes</label><textarea id="sh-l-note">${esc(leg ? leg.note : '')}</textarea></div>
+          <div class="sheet-actions">
+            <button class="btn-sheet-cancel" id="sh-cancel">Cancel</button>
+            <button class="btn-sheet-save" id="sh-save">${isEdit ? 'Save Leg' : 'Add Leg'}</button>
+          </div>
+          ${isEdit ? `<button class="btn-sheet-delete" id="sh-del">Delete Leg</button>` : ''}
+        `);
+        document.getElementById('sh-cancel').addEventListener('click', closeSheet);
+        document.getElementById('sh-save').addEventListener('click', () => {
+          const name = document.getElementById('sh-l-name').value.trim();
+          if (!name) return;
+          const payload = {
+            id: isEdit ? leg.id : 'r_' + Date.now(),
+            name,
+            stage: document.getElementById('sh-l-stage').value.trim() || 'Stop',
+            part: document.getElementById('sh-l-part').value,
+            driveToNext: document.getElementById('sh-l-drv').value.trim(),
+            note: document.getElementById('sh-l-note').value.trim(),
+            query: name
+          };
+          if (isEdit) Object.assign(leg, payload);
+          else state.route.push(payload);
+          saveState(isEdit ? 'Route updated' : 'Leg added');
+          closeSheet();
+          renderRoute();
+        });
+        if (isEdit) {
+          document.getElementById('sh-del').addEventListener('click', () => {
+            state.route = state.route.filter((r) => r.id !== leg.id);
+            saveState('Leg deleted');
+            closeSheet();
+            renderRoute();
+          });
+        }
+      }
+
+      /* ========================================================================
+         8. TAB 3: MASTER INDEX LISTS (5 SUB-TABS + GROUPED + SEARCH)
+         ======================================================================== */
+      document.querySelectorAll('#list-subtabs .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeListCat = btn.getAttribute('data-cat');
+          listSearchQuery = '';
+          document.querySelectorAll('#list-subtabs .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderLists();
+        });
+      });
+
+      function renderLists() {
+        const allItems = state.lists[activeListCat] || [];
+        const total = allItems.length;
+        const doneCount = allItems.filter((i) => i.done).length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+        const qLower = listSearchQuery.toLowerCase();
+        const visible = qLower
+          ? allItems.filter((i) => i.text.toLowerCase().includes(qLower) || (i.note || '').toLowerCase().includes(qLower) || (i.group || '').toLowerCase().includes(qLower))
+          : allItems;
+
+        // Group items
+        const groups = {};
+        visible.forEach((item) => {
+          const g = item.group || 'General';
+          if (!groups[g]) groups[g] = [];
+          groups[g].push(item);
+        });
+
+        const showMapBtn = ['places', 'eat', 'malls'].includes(activeListCat);
+
+        const groupsHTML = Object.keys(groups).length === 0
+          ? `<div class="glass-card empty-state">No matching items found.</div>`
+          : Object.entries(groups).map(([gName, items]) => `
+            <div class="group-heading">${esc(gName)} (${items.filter((x) => x.done).length}/${items.length})</div>
+            <div class="glass-card" style="padding: 4px 13px;">
+              ${items.map((item) => `
+                <div class="check-row ${item.done ? 'done' : ''}" data-toggle="${item.id}">
+                  <div class="chk-box">
+                    ${item.done ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+                  </div>
+                  <div class="chk-content">
+                    <div class="chk-text">${esc(item.text)}</div>
+                    ${item.note ? `<div class="chk-note">${esc(item.note)}</div>` : ''}
+                  </div>
+                  <div class="chk-actions">
+                    ${showMapBtn ? `<a class="chk-map" href="${gmapsSearch(item.q || item.text + ', El Salvador')}" target="_blank" rel="noopener" aria-label="Open in Google Maps" onclick="event.stopPropagation()">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </a>` : ''}
+                    <button class="chk-del" data-del="${item.id}" aria-label="Delete item">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `).join('');
+
+        const el = document.getElementById('lists-content');
+        el.innerHTML = `
+          <div class="glass-card">
+            <div class="progress-top">
+              <span class="progress-pct">${pct}%</span>
+              <span class="progress-txt">${doneCount} of ${total} checked</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width: ${pct}%;"></div></div>
+          </div>
+
+          <div class="search-row">
+            <input type="text" id="list-search-input" value="${esc(listSearchQuery)}" placeholder="Search this list..." />
+          </div>
+
+          <form class="inline-add" id="add-list-form">
+            <input type="text" id="new-list-text" placeholder="Add item (use | for optional note)..." autocomplete="off" />
+            <button type="submit" class="btn-accent">+ Add</button>
+          </form>
+
+          ${groupsHTML}
+        `;
+
+        const searchInput = document.getElementById('list-search-input');
+        searchInput.addEventListener('input', (e) => {
+          listSearchQuery = e.target.value;
+          renderLists();
+          const newInp = document.getElementById('list-search-input');
+          newInp.focus();
+          newInp.setSelectionRange(newInp.value.length, newInp.value.length);
+        });
+
+        document.getElementById('add-list-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const raw = document.getElementById('new-list-text').value.trim();
+          if (!raw) return;
+          const [text, note] = raw.split('|').map((s) => s.trim());
+          state.lists[activeListCat].push({ id: 'li_' + Date.now(), group: 'Custom Added', text, note: note || '', q: text + ', El Salvador', done: false });
+          saveState('Item added');
+          renderLists();
+        });
+
+        el.querySelectorAll('[data-toggle]').forEach((row) => {
+          row.addEventListener('click', (e) => {
+            if (e.target.closest('[data-del]') || e.target.closest('.chk-map')) return;
+            const item = allItems.find((i) => i.id === row.getAttribute('data-toggle'));
+            if (item) { item.done = !item.done; saveState(null); renderLists(); }
+          });
+        });
+
+        el.querySelectorAll('[data-del]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-del');
+            state.lists[activeListCat] = allItems.filter((i) => i.id !== id);
+            saveState('Item removed');
+            renderLists();
+          });
+        });
+      }
+
+      /* ========================================================================
+         9. TAB 4: BASES (4 EDITABLE HOME BASES + ADD)
+         ======================================================================== */
+      function renderBases() {
+        const el = document.getElementById('bases-list');
+        el.innerHTML = state.bases.map((b) => {
+          const meta = PART_META[b.part] || PART_META.p1;
+          const mapQ = b.address ? b.address : `${b.area}, El Salvador`;
+          return `
+            <div class="glass-card">
+              <div class="tl-card-head">
+                <div>
+                  <div class="tl-stage" style="color: ${meta.color};">${esc(b.dates)}</div>
+                  <div class="tl-name">${esc(b.title)} · ${esc(b.area)}</div>
+                </div>
+                <button class="btn-glass" style="padding: 5px 10px; font-size: 11.5px;" data-edit-base="${b.id}">Edit</button>
+              </div>
+              <div class="info-grid">
+                <div class="info-box"><div class="info-box-k">Property</div><div class="info-box-v">${esc(b.hotel || 'TBD')}</div></div>
+                <div class="info-box"><div class="info-box-k">Confirmation #</div><div class="info-box-v">${esc(b.conf || '—')}</div></div>
+                <div class="info-box"><div class="info-box-k">Check-In / Out</div><div class="info-box-v">${esc(b.checkin)} / ${esc(b.checkout)}</div></div>
+                <div class="info-box"><div class="info-box-k">Address</div><div class="info-box-v">${esc(b.address || 'Not set yet')}</div></div>
+              </div>
+              ${b.notes ? `<div class="tl-note" style="margin-top: 4px;">${esc(b.notes)}</div>` : ''}
+              <div class="map-row" style="margin-top: 8px;">
+                <a class="map-btn map-btn-g" href="${gmapsSearch(mapQ)}" target="_blank" rel="noopener">Google Maps</a>
+                <a class="map-btn map-btn-w" href="${wazeSearch(mapQ)}" target="_blank" rel="noopener">Waze</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-edit-base]').forEach((btn) => btn.addEventListener('click', () => {
+          const base = state.bases.find((b) => b.id === btn.getAttribute('data-edit-base'));
+          if (base) openBaseSheet(base);
+        }));
+      }
+
+      document.getElementById('add-base-btn').addEventListener('click', () => openBaseSheet(null));
+
+      function openBaseSheet(base) {
+        const isEdit = Boolean(base);
+        openSheet(isEdit ? `Edit ${base.title}` : 'Add Home Base', `
+          <div class="form-row-2">
+            <div class="form-group"><label>Base Title</label><input type="text" id="sh-b-title" value="${esc(base ? base.title : '')}" placeholder="e.g. Airport Hotel" /></div>
+            <div class="form-group">
+              <label>Trip Part</label>
+              <select id="sh-b-part">
+                <option value="p1" ${(!base || base.part === 'p1') ? 'selected' : ''}>Part 1</option>
+                <option value="p2" ${(base && base.part === 'p2') ? 'selected' : ''}>Part 2</option>
+                <option value="p3" ${(base && base.part === 'p3') ? 'selected' : ''}>Part 3</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label>Dates / Nights</label><input type="text" id="sh-b-dates" value="${esc(base ? base.dates : '')}" /></div>
+            <div class="form-group"><label>Area / City</label><input type="text" id="sh-b-area" value="${esc(base ? base.area : '')}" /></div>
+          </div>
+          <div class="form-group"><label>Hotel / Airbnb Name</label><input type="text" id="sh-b-hotel" value="${esc(base ? base.hotel : '')}" /></div>
+          <div class="form-group"><label>Address</label><input type="text" id="sh-b-addr" value="${esc(base ? base.address : '')}" /></div>
+          <div class="form-row-2">
+            <div class="form-group"><label>Check-In</label><input type="text" id="sh-b-in" value="${esc(base ? base.checkin : '3:00 PM')}" /></div>
+            <div class="form-group"><label>Check-Out</label><input type="text" id="sh-b-out" value="${esc(base ? base.checkout : '11:00 AM')}" /></div>
+          </div>
+          <div class="form-group"><label>Confirmation #</label><input type="text" id="sh-b-conf" value="${esc(base ? base.conf : '')}" /></div>
+          <div class="form-group"><label>Wi-Fi / Parking / Laundry Notes</label><textarea id="sh-b-notes">${esc(base ? base.notes : '')}</textarea></div>
+          <div class="sheet-actions">
+            <button class="btn-sheet-cancel" id="sh-cancel">Cancel</button>
+            <button class="btn-sheet-save" id="sh-save">Save Base</button>
+          </div>
+          ${isEdit ? `<button class="btn-sheet-delete" id="sh-del">Delete Base</button>` : ''}
+        `);
+        document.getElementById('sh-cancel').addEventListener('click', closeSheet);
+        document.getElementById('sh-save').addEventListener('click', () => {
+          const title = document.getElementById('sh-b-title').value.trim();
+          if (!title) return;
+          const payload = {
+            id: isEdit ? base.id : 'b_' + Date.now(),
+            title,
+            part: document.getElementById('sh-b-part').value,
+            dates: document.getElementById('sh-b-dates').value.trim(),
+            area: document.getElementById('sh-b-area').value.trim(),
+            hotel: document.getElementById('sh-b-hotel').value.trim(),
+            address: document.getElementById('sh-b-addr').value.trim(),
+            checkin: document.getElementById('sh-b-in').value.trim(),
+            checkout: document.getElementById('sh-b-out').value.trim(),
+            conf: document.getElementById('sh-b-conf').value.trim(),
+            notes: document.getElementById('sh-b-notes').value.trim()
+          };
+          if (isEdit) Object.assign(base, payload);
+          else state.bases.push(payload);
+          saveState('Base saved');
+          closeSheet();
+          renderBases();
+        });
+        if (isEdit) {
+          document.getElementById('sh-del').addEventListener('click', () => {
+            state.bases = state.bases.filter((x) => x.id !== base.id);
+            saveState('Base deleted');
+            closeSheet();
+            renderBases();
+          });
+        }
+      }
+
+      /* ========================================================================
+         10. TAB 5: LOGISTICS, QUICK-DIAL SOS, RULES & DATA BACKUP
+         ======================================================================== */
+      function buildEmergencyGridHTML() {
+        return `<div class="tel-grid">
+          ${(state.emergency || []).map((em) => {
+            const hasNum = Boolean(em.number && em.number.trim());
+            return hasNum
+              ? `<a class="tel-card" href="${telHref(em.number)}">
+                  <span class="tel-lbl">${esc(em.label)}</span>
+                  <span class="tel-num">${esc(em.number)}</span>
+                </a>`
+              : `<button class="tel-card placeholder" type="button" data-edit-em="${em.id}">
+                  <span class="tel-lbl">${esc(em.label)}</span>
+                  <span class="tel-num">+ Tap to add number</span>
+                </button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      function openSosSheet() {
+        openSheet('🚨 Quick Dial & Safety', `
+          <div class="page-sub" style="margin-bottom: 10px;">Tap any number to dial immediately on iPhone (works offline via cellular).</div>
+          ${buildEmergencyGridHTML()}
+          <div class="sheet-actions" style="margin-top: 16px;">
+            <button class="btn-sheet-cancel" id="sos-close">Close</button>
+            <button class="btn-sheet-save" id="sos-manage">Edit / + Add</button>
+          </div>
+        `);
+        document.getElementById('sos-close').addEventListener('click', closeSheet);
+        document.getElementById('sos-manage').addEventListener('click', openEmergencyManagerSheet);
+        sheetBody.querySelectorAll('[data-edit-em]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const em = state.emergency.find((x) => x.id === btn.getAttribute('data-edit-em'));
+            if (em) openEmergencyEditSheet(em);
+          });
+        });
+      }
+
+      function openEmergencyManagerSheet() {
+        openSheet('Manage Quick-Dial Contacts', `
+          ${(state.emergency || []).map((em) => `
+            <div class="planb-card" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div>
+                <div class="stop-title" style="margin-bottom:2px; font-size:14px;">${esc(em.label)}</div>
+                <div class="page-sub">${esc(em.number || 'No number set yet')}</div>
+              </div>
+              <div class="stop-controls">
+                <button class="ctrl-btn" data-em-edit="${em.id}" aria-label="Edit">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button class="ctrl-btn del" data-em-del="${em.id}" aria-label="Delete">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+          `).join('')}
+          <div class="sheet-actions">
+            <button class="btn-sheet-cancel" id="em-done">Done</button>
+            <button class="btn-sheet-save" id="em-add">+ Add Contact</button>
+          </div>
+        `);
+        document.getElementById('em-done').addEventListener('click', closeSheet);
+        document.getElementById('em-add').addEventListener('click', () => openEmergencyEditSheet(null));
+        sheetBody.querySelectorAll('[data-em-edit]').forEach((b) => b.addEventListener('click', () => {
+          const em = state.emergency.find((x) => x.id === b.getAttribute('data-em-edit'));
+          if (em) openEmergencyEditSheet(em);
+        }));
+        sheetBody.querySelectorAll('[data-em-del]').forEach((b) => b.addEventListener('click', () => {
+          state.emergency = state.emergency.filter((x) => x.id !== b.getAttribute('data-em-del'));
+          saveState('Contact deleted');
+          renderLogistics();
+          openEmergencyManagerSheet();
+        }));
+      }
+
+      function openEmergencyEditSheet(em) {
+        const isEdit = Boolean(em);
+        openSheet(isEdit ? 'Edit Contact' : 'Add Quick-Dial Contact', `
+          <div class="form-group"><label>Contact Label</label><input type="text" id="sh-em-lbl" value="${esc(em ? em.label : '')}" placeholder="e.g. Avis SAL Roadside" /></div>
+          <div class="form-group"><label>Phone Number (with +503 if local)</label><input type="text" id="sh-em-num" value="${esc(em ? em.number : '')}" placeholder="e.g. +503 2339-9268" /></div>
+          <div class="form-group"><label>Note (Optional)</label><input type="text" id="sh-em-note" value="${esc(em ? em.note : '')}" placeholder="WhatsApp / 24-hr desk" /></div>
+          <div class="sheet-actions">
+            <button class="btn-sheet-cancel" id="sh-em-back">Back</button>
+            <button class="btn-sheet-save" id="sh-em-save">Save Contact</button>
+          </div>
+        `);
+        document.getElementById('sh-em-back').addEventListener('click', openEmergencyManagerSheet);
+        document.getElementById('sh-em-save').addEventListener('click', () => {
+          const label = document.getElementById('sh-em-lbl').value.trim();
+          if (!label) return;
+          const payload = {
+            id: isEdit ? em.id : 'em_' + Date.now(),
+            label,
+            number: document.getElementById('sh-em-num').value.trim(),
+            note: document.getElementById('sh-em-note').value.trim()
+          };
+          if (isEdit) Object.assign(em, payload);
+          else state.emergency.push(payload);
+          saveState('Contact saved');
+          renderLogistics();
+          openEmergencyManagerSheet();
+        });
+      }
+
+      function renderLogistics() {
+        const L = state.logistics;
+        const el = document.getElementById('logistics-content');
+        el.innerHTML = `
+          <div class="section-header-row">
+            <div>
+              <div class="page-title">Logistics &amp; Safety</div>
+              <div class="page-sub">Quick-dial, flights, Avis car, rules &amp; backup</div>
+            </div>
+          </div>
+
+          <!-- Offline Emergency & Quick-Dial Bento Card -->
+          <div class="glass-card">
+            <div class="tl-card-head" style="margin-bottom: 4px;">
+              <div class="tl-name">🚨 Quick Dial &amp; Safety</div>
+              <button class="btn-glass" style="padding: 4px 10px; font-size: 11.5px;" id="manage-em-btn">Edit / + Add</button>
+            </div>
+            <div class="page-sub">Tap to dial immediately on iPhone.</div>
+            ${buildEmergencyGridHTML()}
+          </div>
+
+          <!-- Flights -->
+          <div class="glass-card">
+            <div class="tl-card-head" style="margin-bottom: 10px;">
+              <div class="tl-name">✈️ Flights &amp; L's Entry</div>
+              <button class="btn-glass" style="padding: 4px 10px; font-size: 11.5px;" id="edit-flights-btn">Edit</button>
+            </div>
+            <div class="flight-row">
+              <div class="flight-top"><span>Outbound</span><span class="pill pill-time">AV311</span></div>
+              <div class="flight-sub">${esc(L.outbound)}</div>
+            </div>
+            <div class="flight-row">
+              <div class="flight-top"><span>Return</span><span class="pill pill-time">AV310</span></div>
+              <div class="flight-sub">${esc(L.returnFlight)}</div>
+            </div>
+            <div class="flight-row" style="margin-bottom: 0;">
+              <div class="flight-top"><span>L's Window &amp; Colombia Entry</span></div>
+              <div class="flight-sub">${esc(L.companion)} ${L.flightConf ? `· Conf: <strong>${esc(L.flightConf)}</strong>` : ''}<br/>Passport (6+ mos) · Yellow Fever Cert (≥10 days) · Return Ticket · Check-MIG.</div>
+            </div>
+          </div>
+
+          <!-- Avis Rental Car -->
+          <div class="glass-card">
+            <div class="tl-card-head" style="margin-bottom: 8px;">
+              <div class="tl-name">🚗 ${esc(L.carCompany)}</div>
+              <button class="btn-glass" style="padding: 4px 10px; font-size: 11.5px;" id="edit-car-btn">Edit</button>
+            </div>
+            <div class="info-grid">
+              <div class="info-box"><div class="info-box-k">Location</div><div class="info-box-v">${esc(L.carLocation)}</div></div>
+              <div class="info-box"><div class="info-box-k">Confirmation #</div><div class="info-box-v">${esc(L.carConf || 'Not set')}</div></div>
+            </div>
+            <div class="tl-note" style="margin-bottom: 0;">${esc(L.carNotes)}</div>
+          </div>
+
+          <!-- Quick Notes & Critical Rules -->
+          <div class="glass-card">
+            <div class="tl-name" style="margin-bottom: 4px;">⚡ Quick Notes &amp; Critical Rules</div>
+            <div class="rule-item"><strong>0.0% BAC Driving Law:</strong> Never drive after even one drink — always take Uber (~$4) for Zona Rosa &amp; Paseo El Carmen nights.</div>
+            <div class="rule-item"><strong>Weekday Rush Hour:</strong> 7:00–9:00 AM &amp; 4:30–7:00 PM in San Salvador (leave 20–30 mins early for airport runs).</div>
+            <div class="rule-item"><strong>MLK Weekend (Jan 15–18):</strong> Busier coastal highways Sat/Sun — doing Surf City Friday &amp; Suchitoto Saturday avoids peak traffic.</div>
+            <div class="rule-item"><strong>Mountain Weather:</strong> Crisp 70s°F day / 50s°F night in Ruta de las Flores &amp; Cerro Verde. Pack a light jacket/sweater.</div>
+            <div class="rule-item"><strong>Cash &amp; Parqueos:</strong> Keep $1s, $5s &amp; $10s for Juayúa festival (cash only), parks ($2–$5), and guarded beach/town parqueos ($1–$3). Lock bags in trunk.</div>
+            <div class="rule-item"><strong>NAWi Beach House Rule:</strong> Adults-only (18+) day pass ($45/pp) MUST be booked online in advance — no walk-in sales.</div>
+          </div>
+
+          <!-- Intentionally Excluded -->
+          <div class="glass-card">
+            <div class="tl-name">🚫 Intentionally Excluded</div>
+            <div class="page-sub" style="margin-top: 2px;">Skipped by design so you don't waste time re-researching:</div>
+            <div class="excluded-pills">
+              <span class="ex-pill">Santa Ana Volcano Hike</span>
+              <span class="ex-pill">7 Waterfalls Hike</span>
+              <span class="ex-pill">Izalco Volcano</span>
+              <span class="ex-pill">Joya de Cerén</span>
+              <span class="ex-pill">Salto de Malacatiupán</span>
+              <span class="ex-pill">Sonsonate</span>
+            </div>
+          </div>
+
+          <!-- Emergency Numbers -->
+          <div class="glass-card">
+            <div class="tl-name">🚨 Emergency Quick Dial</div>
+            <div class="tel-grid">
+              <a class="tel-card" href="tel:911"><span class="tel-lbl">Police / Emergency</span><span class="tel-num">911</span></a>
+              <a class="tel-card" href="tel:913"><span class="tel-lbl">Tourist Police (POLITUR)</span><span class="tel-num">913</span></a>
+            </div>
+          </div>
+
+          <!-- Data Backup -->
+          <div class="glass-card">
+            <div class="tl-name">💾 Offline Data Backup &amp; Share</div>
+            <div class="page-sub" style="margin-top: 3px;">Storage key: <code>es27_v4_data</code>. Back up or share edits with L.</div>
+            <div class="backup-grid">
+              <button class="btn-glass" id="export-btn">Export JSON</button>
+              <button class="btn-glass" id="copy-btn">Copy JSON</button>
+              <button class="btn-glass" id="import-btn">Import JSON</button>
+            </div>
+            <button class="btn-danger-outline" id="reset-btn">Reset to V4 Defaults</button>
+          </div>
+        `;
+
+        document.getElementById('manage-em-btn').addEventListener('click', openEmergencyManagerSheet);
+        el.querySelectorAll('[data-edit-em]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const em = state.emergency.find((x) => x.id === btn.getAttribute('data-edit-em'));
+            if (em) openEmergencyEditSheet(em);
+          });
+        });
+
+        document.getElementById('edit-flights-btn').addEventListener('click', () => {
+          openSheet('Edit Flights', `
+            <div class="form-group"><label>Outbound</label><input type="text" id="sh-f-out" value="${esc(L.outbound)}" /></div>
+            <div class="form-group"><label>Return</label><input type="text" id="sh-f-ret" value="${esc(L.returnFlight)}" /></div>
+            <div class="form-group"><label>L's Window</label><input type="text" id="sh-f-comp" value="${esc(L.companion)}" /></div>
+            <div class="form-group"><label>Confirmation #</label><input type="text" id="sh-f-conf" value="${esc(L.flightConf)}" /></div>
+            <div class="sheet-actions">
+              <button class="btn-sheet-cancel" id="sh-cancel">Cancel</button>
+              <button class="btn-sheet-save" id="sh-save">Save</button>
+            </div>
+          `);
+          document.getElementById('sh-cancel').addEventListener('click', closeSheet);
+          document.getElementById('sh-save').addEventListener('click', () => {
+            L.outbound = document.getElementById('sh-f-out').value.trim();
+            L.returnFlight = document.getElementById('sh-f-ret').value.trim();
+            L.companion = document.getElementById('sh-f-comp').value.trim();
+            L.flightConf = document.getElementById('sh-f-conf').value.trim();
+            saveState('Flights saved');
+            closeSheet();
+            renderLogistics();
+          });
+        });
+
+        document.getElementById('edit-car-btn').addEventListener('click', () => {
+          openSheet('Edit Avis Rental Car', `
+            <div class="form-group"><label>Company</label><input type="text" id="sh-c-co" value="${esc(L.carCompany)}" /></div>
+            <div class="form-group"><label>Location</label><input type="text" id="sh-c-loc" value="${esc(L.carLocation)}" /></div>
+            <div class="form-group"><label>Confirmation #</label><input type="text" id="sh-c-conf" value="${esc(L.carConf)}" /></div>
+            <div class="form-group"><label>Notes</label><textarea id="sh-c-notes">${esc(L.carNotes)}</textarea></div>
+            <div class="sheet-actions">
+              <button class="btn-sheet-cancel" id="sh-cancel">Cancel</button>
+              <button class="btn-sheet-save" id="sh-save">Save</button>
+            </div>
+          `);
+          document.getElementById('sh-cancel').addEventListener('click', closeSheet);
+          document.getElementById('sh-save').addEventListener('click', () => {
+            L.carCompany = document.getElementById('sh-c-co').value.trim();
+            L.carLocation = document.getElementById('sh-c-loc').value.trim();
+            L.carConf = document.getElementById('sh-c-conf').value.trim();
+            L.carNotes = document.getElementById('sh-c-notes').value.trim();
+            saveState('Car details saved');
+            closeSheet();
+            renderLogistics();
+          });
+        });
+
+        document.getElementById('export-btn').addEventListener('click', () => {
+          try {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'el-salvador-27-v3-backup.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('JSON exported');
+          } catch (e) { showToast('Export failed'); }
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', () => {
+          const ok = copyToClipboard(JSON.stringify(state, null, 2));
+          showToast(ok ? 'JSON copied to clipboard' : 'Copy failed');
+        });
+
+        document.getElementById('import-btn').addEventListener('click', () => {
+          openSheet('Import JSON Backup', `
+            <div class="form-group">
+              <label>Upload .json File</label>
+              <input type="file" id="sh-imp-file" accept=".json,application/json" style="padding: 8px; background: var(--input-bg); border-radius: 12px; width: 100%; color: var(--text-secondary);" />
+            </div>
+            <div class="form-group">
+              <label>Or Paste JSON</label>
+              <textarea id="sh-imp-text" style="min-height: 110px; font-family: var(--font-mono); font-size: 12px;" placeholder='{"theme":"dark","itinerary":[...]}'></textarea>
+            </div>
+            <div id="sh-imp-err" style="color: var(--color-rose); font-size: 12px; margin-bottom: 8px;"></div>
+            <div class="sheet-actions">
+              <button class="btn-sheet-cancel" id="sh-cancel">Cancel</button>
+              <button class="btn-sheet-save" id="sh-save">Restore</button>
+            </div>
+          `);
+          document.getElementById('sh-cancel').addEventListener('click', closeSheet);
+          document.getElementById('sh-imp-file').addEventListener('change', (e) => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = () => { document.getElementById('sh-imp-text').value = r.result; };
+            r.readAsText(f);
+          });
+          document.getElementById('sh-save').addEventListener('click', () => {
+            try {
+              const parsed = JSON.parse(document.getElementById('sh-imp-text').value.trim());
+              if (!parsed.itinerary || !parsed.lists) throw new Error('Invalid');
+              state = parsed;
+              applyTheme(state.theme || 'dark');
+              saveState('Backup restored');
+              closeSheet();
+              renderAll();
+            } catch (err) {
+              document.getElementById('sh-imp-err').textContent = 'Invalid JSON backup. Please check and try again.';
+            }
+          });
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+          openSheet('Reset to V4 Defaults?', `
+            <div class="tl-note" style="font-size: 14px; margin-bottom: 14px;">
+              This restores all 15 days, route legs, 4 bases, Quick-Dial contacts, logistics, and Master Index checklists to V4.0 defaults.
+            </div>
+            <div class="sheet-actions">
+              <button class="btn-sheet-cancel" id="sh-cancel">Cancel</button>
+              <button class="btn-sheet-save" style="background: var(--color-rose);" id="sh-confirm">Reset Everything</button>
+            </div>
+          `);
+          document.getElementById('sh-cancel').addEventListener('click', closeSheet);
+          document.getElementById('sh-confirm').addEventListener('click', () => {
+            state = getDefaultState();
+            applyTheme(state.theme);
+            saveState('Reset to V4 defaults');
+            closeSheet();
+            renderAll();
+          });
+        });
+      }
+
+      /* ========================================================================
+         11. INIT & LIVE SUNSET COUNTDOWN REFRESH
+         ======================================================================== */
+      function renderAll() {
+        renderItinerary();
+        renderRoute();
+        renderLists();
+        renderBases();
+        renderLogistics();
+      }
+
+      renderAll();
+
+      // Refresh live sunset countdown every 60 seconds
+      setInterval(() => {
+        const pill = document.getElementById('sunset-live-pill');
+        const dayObj = state.itinerary.find((d) => d.day === activeDay);
+        if (pill && dayObj) {
+          const sun = getSunsetInfo(dayObj.sunset);
+          pill.textContent = sun.liveText;
+          pill.classList.toggle('dark', sun.isDark);
+        }
+      }, 60000);
+    })();
+  </script>
+</body>
+</html>

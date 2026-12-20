@@ -1,0 +1,134 @@
+/* ==========================================================================
+   EL SALVADOR '27 — NATIVE iOS TWILIGHT OBSIDIAN & WARM VOLCANIC TOKENS
+   2 Font Families Only (Outfit + Plus Jakarta Sans) with tabular-nums
+   ========================================================================== */
+:root {
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-pill: 9999px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Regional Palettes infused with Warm Volcanic Accents */
+  --color-p1: #818CF8;        /* Part 1: Twilight Indigo */
+  --color-p1-2: #F59E0B;      /* Volcanic Ember Glow */
+  --color-p1-soft: rgba(129, 140, 248, 0.16);
+  --color-p1-border: rgba(129, 140, 248, 0.34);
+
+  --color-p2: #34D399;        /* Part 2: Caldera Emerald */
+  --color-p2-2: #2DD4BF;
+  --color-p2-soft: rgba(52, 211, 153, 0.16);
+  --color-p2-border: rgba(52, 211, 153, 0.34);
+
+  --color-p3: #38BDF8;        /* Part 3: Pacific Cyan & Volcanic Sunset */
+  --color-p3-2: #FB923C;
+  --color-p3-soft: rgba(56, 189, 248, 0.16);
+  --color-p3-border: rgba(56, 189, 248, 0.34);
+
+  --color-amber: #F59E0B;
+  --color-amber-soft: rgba(245, 158, 11, 0.16);
+  --color-amber-border: rgba(245, 158, 11, 0.34);
+
+  --color-rose: #FB7185;
+  --color-rose-soft: rgba(251, 113, 133, 0.15);
+  --color-rose-border: rgba(251, 113, 133, 0.36);
+
+  --accent: var(--color-p1);
+  --accent-2: #6366F1;
+  --accent-soft: var(--color-p1-soft);
+  --accent-border: var(--color-p1-border);
+}
+
+[data-part='p1'] {
+  --accent: var(--color-p1);
+  --accent-2: #6366F1;
+  --accent-soft: var(--color-p1-soft);
+  --accent-border: var(--color-p1-border);
+  --orb-1: rgba(99, 102, 241, 0.30);
+  --orb-2: rgba(234, 88, 12, 0.18);
+  --orb-3: rgba(245, 158, 11, 0.14);
+}
+
+[data-part='p2'] {
+  --accent: var(--color-p2);
+  --accent-2: var(--color-p2-2);
+  --accent-soft: var(--color-p2-soft);
+  --accent-border: var(--color-p2-border);
+  --orb-1: rgba(16, 185, 129, 0.28);
+  --orb-2: rgba(45, 212, 191, 0.20);
+  --orb-3: rgba(245, 158, 11, 0.12);
+}
+
+[data-part='p3'] {
+  --accent: var(--color-p3);
+  --accent-2: #0284C7;
+  --accent-soft: var(--color-p3-soft);
+  --accent-border: var(--color-p3-border);
+  --orb-1: rgba(14, 165, 233, 0.30);
+  --orb-2: rgba(251, 146, 60, 0.20);
+  --orb-3: rgba(251, 113, 133, 0.15);
+}
+
+/* Dark / Twilight Obsidian Mode (Default) */
+[data-theme='dark'] {
+  --bg-outer: #030408;
+  --bg-app: #06080E;
+  --glass-bg: rgba(16, 21, 34, 0.70);
+  --glass-bg-strong: rgba(10, 14, 24, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border-strong: rgba(255, 255, 255, 0.17);
+  --glass-border-subtle: rgba(255, 255, 255, 0.06);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --input-bg: rgba(8, 11, 19, 0.86);
+  --elevated-bg: rgba(255, 255, 255, 0.05);
+  --elevated-bg-2: rgba(255, 255, 255, 0.09);
+  --text-primary: #F8FAFC;
+  --text-secondary: #A6B4C8;
+  --text-muted: #7B8BA3;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-nav: 0 16px 44px rgba(0, 0, 0, 0.66);
+  --sheet-bg: rgba(13, 17, 28, 0.97);
+  --map-water: #071324;
+  --map-land: #10192E;
+  --map-land-stroke: rgba(148, 163, 184, 0.28);
+  --map-contour: rgba(255, 255, 255, 0.05);
+}
+
+/* Crisp Volcanic-Mist Light Mode */
+[data-theme='light'] {
+  --bg-outer: #DCE4EE;
+  --bg-app: #F2F5FA;
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(15, 23, 42, 0.09);
+  --glass-border-strong: rgba(15, 23, 42, 0.16);
+  --glass-border-subtle: rgba(15, 23, 42, 0.06);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --input-bg: rgba(241, 245, 249, 0.96);
+  --elevated-bg: rgba(15, 23, 42, 0.045);
+  --elevated-bg-2: rgba(15, 23, 42, 0.085);
+  --text-primary: #0B1220;
+  --text-secondary: #475569;
+  --text-muted: #5B6B82;
+  --shadow-card: 0 10px 26px rgba(15, 23, 42, 0.07);
+  --shadow-nav: 0 14px 34px rgba(15, 23, 42, 0.15);
+  --sheet-bg: rgba(255, 255, 255, 0.98);
+  --color-p1: #4F46E5;
+  --color-p2: #059669;
+  --color-p3: #0284C7;
+  --color-amber: #C2410C;
+  --color-rose: #E11D48;
+  --map-water: #DCEBF8;
+  --map-land: #FFFFFF;
+  --map-land-stroke: rgba(15, 23, 42, 0.18);
+  --map-contour: rgba(15, 23, 42, 0.05);
+}

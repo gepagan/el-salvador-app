@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         prototypes: resolve(__dirname, 'prototype-picker.html'),
+        prototypesV2: resolve(__dirname, 'prototype-picker-v2.html'),
       },
     },
   },

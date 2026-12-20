@@ -31,8 +31,8 @@ export default defineConfig({
         short_name: "El Salvador '27",
         description:
           'Offline-first Native iOS Bento PWA for El Salvador Jan 5–19, 2027 with verified sunset arc, interactive map, Plan B swaps, and quick-dial SOS.',
-        theme_color: '#06080E',
-        background_color: '#06080E',
+        theme_color: '#F2F7FD',
+        background_color: '#F2F7FD',
         display: 'standalone',
         orientation: 'portrait',
         scope: './',

@@ -2,6 +2,14 @@ export type TripPart = 'p1' | 'p2' | 'p3';
 export type ThemeMode = 'dark' | 'light';
 export type TabKey = 'itinerary' | 'route' | 'lists' | 'bases' | 'logistics';
 export type ListCategory = 'pretrip' | 'places' | 'eat' | 'foods' | 'malls';
+export type ChecklistRegion =
+  | 'capital'
+  | 'flores'
+  | 'coatepeque'
+  | 'santa_ana'
+  | 'coast'
+  | 'suchitoto'
+  | 'nationwide';
 
 export interface StopOptionChoice {
   id: 'A' | 'B';
@@ -103,6 +111,7 @@ export interface LogisticsInfo {
 export interface ListItem {
   id: string;
   group: string;
+  region?: ChecklistRegion;
   text: string;
   note: string;
   q?: string;

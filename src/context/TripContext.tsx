@@ -9,6 +9,7 @@ import type {
   HomeBase,
   EmergencyContact,
   ListCategory,
+  ChecklistRegion,
   ListItem,
   LogisticsInfo,
   ToastPayload,
@@ -80,15 +81,30 @@ export function migrateToV5(raw: unknown): TripState {
     const defArr = defaults.lists[cat];
     if (!Array.isArray(incoming)) return defArr;
     const defMap = new Map(defArr.map((i) => [i.id, i]));
-    return incoming.map((item) => {
+    const seenIds = new Set<string>();
+    const seenTexts = new Set<string>();
+
+    const merged: ListItem[] = incoming.map((item) => {
       const defItem = defMap.get(item.id);
+      seenIds.add(item.id);
+      seenTexts.add(item.text.trim().toLowerCase());
       return {
         ...item,
+        region: item.region ?? defItem?.region,
         lat: item.lat ?? defItem?.lat,
         lng: item.lng ?? defItem?.lng,
         part: item.part ?? defItem?.part,
       };
     });
+
+    // Append newly researched default items without duplicating or overwriting user edits
+    for (const defItem of defArr) {
+      if (!seenIds.has(defItem.id) && !seenTexts.has(defItem.text.trim().toLowerCase())) {
+        merged.push(defItem);
+      }
+    }
+
+    return merged;
   };
 
   return {
@@ -159,7 +175,12 @@ interface TripContextValue {
   deleteRouteLeg: (legId: string) => void;
 
   toggleListItem: (cat: ListCategory, itemId: string) => void;
-  addListItem: (cat: ListCategory, text: string, note: string) => void;
+  addListItem: (cat: ListCategory, text: string, note: string, region?: ChecklistRegion) => void;
+  updateListItem: (
+    cat: ListCategory,
+    itemId: string,
+    patch: Partial<Pick<ListItem, 'text' | 'note' | 'region' | 'group'>>
+  ) => void;
   deleteListItem: (cat: ListCategory, itemId: string) => void;
 
   upsertBase: (base: HomeBase, isEdit: boolean) => void;
@@ -485,7 +506,7 @@ export const TripProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const addListItem = useCallback(
-    (cat: ListCategory, text: string, note: string) => {
+    (cat: ListCategory, text: string, note: string, region?: ChecklistRegion) => {
       setPersistedState((s) => ({
         ...s,
         lists: {
@@ -494,7 +515,8 @@ export const TripProvider: React.FC<{ children: React.ReactNode }> = ({ children
             ...s.lists[cat],
             {
               id: 'li_' + Date.now(),
-              group: 'Custom Added',
+              group: cat === 'pretrip' ? 'Custom Added' : 'Custom',
+              region: cat === 'pretrip' ? undefined : region || 'nationwide',
               text,
               note,
               q: `${text}, El Salvador`,
@@ -504,6 +526,26 @@ export const TripProvider: React.FC<{ children: React.ReactNode }> = ({ children
         },
       }));
       showToast('Item added');
+    },
+    [showToast]
+  );
+
+  const updateListItem = useCallback(
+    (
+      cat: ListCategory,
+      itemId: string,
+      patch: Partial<Pick<ListItem, 'text' | 'note' | 'region' | 'group'>>
+    ) => {
+      setPersistedState((s) => ({
+        ...s,
+        lists: {
+          ...s.lists,
+          [cat]: s.lists[cat].map((item) =>
+            item.id === itemId ? { ...item, ...patch } : item
+          ),
+        },
+      }));
+      showToast('Item updated');
     },
     [showToast]
   );
@@ -615,6 +657,7 @@ export const TripProvider: React.FC<{ children: React.ReactNode }> = ({ children
         deleteRouteLeg,
         toggleListItem,
         addListItem,
+        updateListItem,
         deleteListItem,
         upsertBase,
         deleteBase,

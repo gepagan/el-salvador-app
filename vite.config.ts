@@ -1,9 +1,18 @@
+import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: './',
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        prototypes: resolve(__dirname, 'prototype-picker.html'),
+      },
+    },
+  },
   plugins: [
     react(),
     VitePWA({

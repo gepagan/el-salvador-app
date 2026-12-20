@@ -1,0 +1,459 @@
+/* Concept C — Passbook / Boarding-Pass Stack (Apple Wallet / Monocle Guide) */
+.pb-root {
+  --pb-bg: #ECEFF4;
+  --pb-card: #FFFFFF;
+  --pb-ink: #0F172A;
+  --pb-muted: #64748B;
+  --pb-line: rgba(15, 23, 42, 0.10);
+
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--pb-bg);
+  color: var(--pb-ink);
+  padding-top: calc(56px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+
+.pb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 16px 12px 16px;
+}
+
+.pb-brand {
+  font-family: 'Outfit', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.pb-sub {
+  font-size: 11.5px;
+  color: var(--pb-muted);
+}
+
+.pb-quick-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.pb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--pb-line);
+  background: var(--pb-card);
+  color: var(--pb-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.pb-pill.sos {
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+  color: #B91C1C;
+}
+
+.pb-main {
+  padding: 0 16px;
+}
+
+/* Stacked Apple Wallet Leg Passes */
+.pb-wallet-stack {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.pb-leg-pass {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  padding: 13px 16px;
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), margin 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pb-leg-pass + .pb-leg-pass {
+  margin-top: -12px;
+}
+
+.pb-leg-pass.expanded {
+  margin-bottom: 18px;
+  transform: scale(1.01);
+  z-index: 3;
+}
+
+.pb-leg-pass.leg-p1 {
+  background: linear-gradient(135deg, #1E293B, #3730A3);
+}
+.pb-leg-pass.leg-p2 {
+  background: linear-gradient(135deg, #064E3B, #0F766E);
+}
+.pb-leg-pass.leg-p3 {
+  background: linear-gradient(135deg, #0C4A6E, #0284C7);
+}
+
+.pb-leg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  margin-bottom: 5px;
+}
+
+.pb-leg-route {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.pb-leg-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.pb-leg-sub {
+  font-size: 12px;
+  opacity: 0.84;
+  margin-top: 2px;
+}
+
+/* Fanned-out Horizontal Day Boarding Pass Deck */
+.pb-deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pb-deck-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pb-muted);
+}
+
+.pb-deck-jump-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.pb-mini-day {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--pb-line);
+  background: var(--pb-card);
+  color: var(--pb-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pb-mini-day.active {
+  background: var(--pb-ink);
+  border-color: var(--pb-ink);
+  color: #FFFFFF;
+}
+
+.pb-horizontal-deck {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2px 2px 16px 2px;
+  margin: 0 -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.pb-horizontal-deck::-webkit-scrollbar { display: none; }
+
+.pb-boarding-pass {
+  flex: 0 0 90%;
+  scroll-snap-align: center;
+  border-radius: 22px;
+  background: var(--pb-card);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.10);
+  overflow: hidden;
+  border: 1px solid var(--pb-line);
+}
+
+.pb-pass-band {
+  padding: 15px 16px 14px 16px;
+  color: #FFFFFF;
+}
+.pb-boarding-pass.band-p1 .pb-pass-band { background: linear-gradient(135deg, #1E293B, #4338CA); }
+.pb-boarding-pass.band-p2 .pb-pass-band { background: linear-gradient(135deg, #065F46, #0D9488); }
+.pb-boarding-pass.band-p3 .pb-pass-band { background: linear-gradient(135deg, #075985, #0284C7); }
+
+.pb-band-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+
+.pb-band-sunset {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.pb-pass-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 10px 0;
+}
+
+.pb-pass-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Boarding Pass Perforated Tear Line */
+.pb-perf {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  background: var(--pb-card);
+}
+
+.pb-notch {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--pb-bg);
+  top: 0;
+}
+.pb-notch.left { left: -10px; }
+.pb-notch.right { right: -10px; }
+
+.pb-dash-line {
+  width: 100%;
+  margin: 0 16px;
+  border-top: 2px dashed rgba(15, 23, 42, 0.12);
+}
+
+.pb-pass-body {
+  padding: 4px 15px 15px 15px;
+}
+
+.pb-body-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pb-body-k {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pb-muted);
+}
+
+.pb-body-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.pb-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--pb-line);
+  background: #F8FAFC;
+  color: var(--pb-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pb-inline-btn.amber {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+
+.pb-stops {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pb-stop-item {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--pb-line);
+}
+.pb-stop-item:last-child { border-bottom: none; padding-bottom: 0; }
+.pb-stop-item.done { opacity: 0.55; }
+.pb-stop-item.done .pb-stop-title { text-decoration: line-through; }
+
+.pb-stop-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.pb-chk {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.pb-chk.checked {
+  background: #0F766E;
+  border-color: #0F766E;
+}
+
+.pb-stop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.pb-tag {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.pb-tag.time { background: #E0E7FF; color: #3730A3; }
+.pb-tag.drive { background: #ECFDF5; color: #065F46; }
+
+.pb-stop-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.pb-stop-note {
+  font-size: 12.5px;
+  color: var(--pb-muted);
+  line-height: 1.45;
+  white-space: pre-line;
+  margin-bottom: 6px;
+}
+
+.pb-opt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0;
+}
+
+.pb-opt-chip {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--pb-line);
+  background: #F8FAFC;
+  color: var(--pb-ink);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.pb-opt-chip.selected {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+}
+
+.pb-stop-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.pb-stop-links a,
+.pb-edit-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0284C7;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.pb-edit-inline { color: var(--pb-muted); margin-left: auto; }
+
+.pb-notes-stub {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--pb-line);
+}
+
+.pb-note-input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--pb-line);
+  background: #F8FAFC;
+  color: var(--pb-ink);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.pb-collapsed-hint {
+  text-align: center;
+  padding: 36px 20px;
+  font-size: 13.5px;
+  color: var(--pb-muted);
+}

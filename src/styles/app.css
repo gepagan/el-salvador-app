@@ -2531,7 +2531,7 @@ textarea {
 .sheet-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 150;
+  z-index: 180;
   display: flex;
   align-items: flex-end;
   justify-content: center;

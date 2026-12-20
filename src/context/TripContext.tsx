@@ -15,6 +15,7 @@ import type {
   ToastPayload,
 } from '../types/trip';
 import { getDefaultState, STORE_KEY_V4, STORE_KEY_V5 } from '../data/defaultTripData';
+import { insertStopChronologically } from '../utils/helpers';
 import { getEmptyState, getWorstCaseState } from '../data/worstCaseFixture';
 
 export type DevFixtureMode = 'demo' | 'worst' | 'empty';
@@ -160,6 +161,7 @@ interface TripContextValue {
   toggleStopDone: (dayNum: number, stopId: string) => void;
   selectStopOption: (dayNum: number, stopId: string, choice: 'A' | 'B' | null) => void;
   moveStop: (dayNum: number, index: number, dir: -1 | 1) => void;
+  reorderStops: (dayNum: number, orderedStops: TripStop[]) => void;
   upsertStop: (dayNum: number, stop: TripStop, isEdit: boolean) => void;
   deleteStop: (dayNum: number, stopId: string) => void;
   updateDayMeta: (
@@ -321,16 +323,38 @@ export const TripProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [showToast]
   );
 
+  const reorderStops = useCallback((dayNum: number, orderedStops: TripStop[]) => {
+    setPersistedState((s) => ({
+      ...s,
+      itinerary: s.itinerary.map((d) =>
+        d.day !== dayNum ? d : { ...d, stops: orderedStops }
+      ),
+    }));
+  }, []);
+
   const upsertStop = useCallback(
     (dayNum: number, stop: TripStop, isEdit: boolean) => {
       setPersistedState((s) => ({
         ...s,
         itinerary: s.itinerary.map((d) => {
           if (d.day !== dayNum) return d;
-          const stops = isEdit
-            ? d.stops.map((x) => (x.id === stop.id ? { ...x, ...stop } : x))
-            : [...d.stops, { ...stop, done: false }];
-          return { ...d, stops };
+          if (isEdit) {
+            const prev = d.stops.find((x) => x.id === stop.id);
+            const updated: TripStop = prev ? { ...prev, ...stop } : stop;
+            // Re-slot chronologically only if the user actually changed the time
+            if (prev && (prev.time || '').trim() !== (stop.time || '').trim()) {
+              const without = d.stops.filter((x) => x.id !== stop.id);
+              return { ...d, stops: insertStopChronologically(without, updated) };
+            }
+            return {
+              ...d,
+              stops: d.stops.map((x) => (x.id === stop.id ? updated : x)),
+            };
+          }
+          return {
+            ...d,
+            stops: insertStopChronologically(d.stops, { ...stop, done: false }),
+          };
         }),
       }));
       showToast(isEdit ? 'Stop updated' : 'Stop added');
@@ -647,6 +671,7 @@ export const TripProvider: React.FC<{ children: React.ReactNode }> = ({ children
         toggleStopDone,
         selectStopOption,
         moveStop,
+        reorderStops,
         upsertStop,
         deleteStop,
         updateDayMeta,

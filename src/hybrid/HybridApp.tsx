@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import {
   motion,
   AnimatePresence,
+  Reorder,
   useMotionValue,
   useTransform,
   useDragControls,
@@ -573,6 +574,7 @@ const HybridFocusSheet: React.FC<{
     state,
     toggleStopDone,
     selectStopOption,
+    reorderStops,
     updateDayMeta,
     swapPlanBIntoDay,
     upsertPlanB,
@@ -763,10 +765,15 @@ const HybridFocusSheet: React.FC<{
               {tab === 'stops' && (
                 <div className="hy-stops-list">
                   <div className="hy-body-head">
-                    <span className="hy-body-sub tabular">
-                      {day.stops.filter((s) => s.done).length} of {day.stops.length} completed ·{' '}
-                      {countdown.label}
-                    </span>
+                    <div>
+                      <div className="hy-body-sub tabular">
+                        {day.stops.filter((s) => s.done).length} of {day.stops.length} completed ·{' '}
+                        {countdown.label}
+                      </div>
+                      {day.stops.length > 1 && (
+                        <div className="hy-reorder-hint">Press &amp; hold any card to reorder</div>
+                      )}
+                    </div>
                     <button
                       type="button"
                       className="hy-add-btn"
@@ -776,80 +783,29 @@ const HybridFocusSheet: React.FC<{
                     </button>
                   </div>
 
-                  {day.stops.map((st) => {
-                    const hasOpts = Array.isArray(st.options) && st.options.length === 2;
-                    return (
-                      <div key={st.id} className={`hy-stop-card ${st.done ? 'done' : ''}`}>
-                        <div className="hy-stop-top">
-                          <button
-                            type="button"
-                            className={`hy-chk ${st.done ? 'checked' : ''}`}
-                            onClick={() => toggleStopDone(day.day, st.id)}
-                            aria-label={`Toggle ${st.title}`}
-                          >
-                            {st.done && <IconCheck size={12} />}
-                          </button>
-                          <div className="hy-stop-time tabular">
-                            {st.time || 'Flexible'}
-                            {st.drive ? ` · ${st.drive}` : ''}
-                          </div>
-                          <button
-                            type="button"
-                            className="hy-edit-icon"
-                            onClick={() => setEditStop({ open: true, stop: st })}
-                            aria-label={`Edit ${st.title}`}
-                          >
-                            <IconEdit size={13} />
-                          </button>
-                        </div>
-                        <div className="hy-stop-title">{st.title}</div>
-                        {st.notes && !hasOpts && <div className="hy-stop-notes">{st.notes}</div>}
-
-                        {hasOpts && st.options && (
-                          <div className="hy-opts">
-                            {st.options.map((opt) => (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                className={`hy-opt ${st.selectedOption === opt.id ? 'selected' : ''}`}
-                                onClick={() =>
-                                  selectStopOption(
-                                    day.day,
-                                    st.id,
-                                    st.selectedOption === opt.id ? null : opt.id
-                                  )
-                                }
-                              >
-                                <div className="hy-opt-k">
-                                  Option {opt.id} · {opt.badge}
-                                  {st.selectedOption === opt.id ? ' ✓' : ''}
-                                </div>
-                                <div className="hy-opt-t">{opt.title}</div>
-                                <div className="hy-opt-n">{opt.notes}</div>
-                              </button>
-                            ))}
-                          </div>
-                        )}
-
-                        <div className="hy-stop-links">
-                          <a
-                            href={gmapsSearch(st.gmaps || st.title)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <IconPin size={12} /> Google Maps
-                          </a>
-                          <a
-                            href={wazeSearch(st.waze || st.title)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <IconNavArrow size={12} /> Waze
-                          </a>
-                        </div>
-                      </div>
-                    );
-                  })}
+                  <Reorder.Group
+                    as="div"
+                    axis="y"
+                    values={day.stops}
+                    onReorder={(next) => reorderStops(day.day, next)}
+                    className="hy-stops-reorder"
+                  >
+                    {day.stops.map((st) => (
+                      <HoldReorderStopCard
+                        key={st.id}
+                        stop={st}
+                        onToggleDone={() => toggleStopDone(day.day, st.id)}
+                        onEdit={() => setEditStop({ open: true, stop: st })}
+                        onSelectOption={(optId) =>
+                          selectStopOption(
+                            day.day,
+                            st.id,
+                            st.selectedOption === optId ? null : optId
+                          )
+                        }
+                      />
+                    ))}
+                  </Reorder.Group>
                 </div>
               )}
 
@@ -1079,6 +1035,160 @@ const HybridFocusSheet: React.FC<{
       )}
     </AnimatePresence>,
     document.body
+  );
+};
+
+/* ==================== PRESS-AND-HOLD DRAGGABLE STOP CARD ==================== */
+const HoldReorderStopCard: React.FC<{
+  stop: TripStop;
+  onToggleDone: () => void;
+  onEdit: () => void;
+  onSelectOption: (optId: 'A' | 'B') => void;
+}> = ({ stop, onToggleDone, onEdit, onSelectOption }) => {
+  const dragControls = useDragControls();
+  const prefersReduced = useReducedMotion();
+  const [isLifted, setIsLifted] = useState(false);
+
+  const holdTimerRef = useRef<number | null>(null);
+  const startPosRef = useRef<{ x: number; y: number } | null>(null);
+
+  const clearHold = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    startPosRef.current = null;
+  };
+
+  useEffect(() => () => clearHold(), []);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Ignore direct taps on buttons, links, or interactive controls
+    if ((e.target as HTMLElement).closest('button, a, input, textarea, select')) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+    clearHold();
+    startPosRef.current = { x: e.clientX, y: e.clientY };
+    const nativeEv = e.nativeEvent;
+
+    holdTimerRef.current = window.setTimeout(() => {
+      holdTimerRef.current = null;
+      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+        try {
+          navigator.vibrate(12);
+        } catch {
+          // ignore unsupported haptics
+        }
+      }
+      setIsLifted(true);
+      dragControls.start(nativeEv);
+    }, 230);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!holdTimerRef.current || !startPosRef.current) return;
+    const dx = Math.abs(e.clientX - startPosRef.current.x);
+    const dy = Math.abs(e.clientY - startPosRef.current.y);
+    // Cancel hold immediately if user is scrolling vertically
+    if (dx > 10 || dy > 10) {
+      clearHold();
+    }
+  };
+
+  const handlePointerEnd = () => {
+    clearHold();
+  };
+
+  const hasOpts = Array.isArray(stop.options) && stop.options.length === 2;
+
+  return (
+    <Reorder.Item
+      as="div"
+      value={stop}
+      dragListener={false}
+      dragControls={dragControls}
+      onDragEnd={() => {
+        clearHold();
+        setIsLifted(false);
+      }}
+      layout="position"
+      animate={
+        isLifted && !prefersReduced
+          ? { scale: 1.025, zIndex: 20 }
+          : { scale: 1, zIndex: 1 }
+      }
+      transition={{ type: 'spring', stiffness: 460, damping: 32 }}
+      className={`hy-stop-card ${stop.done ? 'done' : ''} ${isLifted ? 'lifted' : ''}`}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerEnd}
+      onPointerCancel={handlePointerEnd}
+      onContextMenu={(e) => {
+        if (isLifted) e.preventDefault();
+      }}
+    >
+      <div className="hy-stop-top">
+        <button
+          type="button"
+          className={`hy-chk ${stop.done ? 'checked' : ''}`}
+          onClick={onToggleDone}
+          aria-label={`Toggle ${stop.title}`}
+        >
+          {stop.done && <IconCheck size={12} />}
+        </button>
+        <div className="hy-stop-time tabular">
+          {stop.time || 'Flexible'}
+          {stop.drive ? ` · ${stop.drive}` : ''}
+        </div>
+        <button
+          type="button"
+          className="hy-edit-icon"
+          onClick={onEdit}
+          aria-label={`Edit ${stop.title}`}
+        >
+          <IconEdit size={13} />
+        </button>
+      </div>
+      <div className="hy-stop-title">{stop.title}</div>
+      {stop.notes && !hasOpts && <div className="hy-stop-notes">{stop.notes}</div>}
+
+      {hasOpts && stop.options && (
+        <div className="hy-opts">
+          {stop.options.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              className={`hy-opt ${stop.selectedOption === opt.id ? 'selected' : ''}`}
+              onClick={() => onSelectOption(opt.id)}
+            >
+              <div className="hy-opt-k">
+                Option {opt.id} · {opt.badge}
+                {stop.selectedOption === opt.id ? ' ✓' : ''}
+              </div>
+              <div className="hy-opt-t">{opt.title}</div>
+              <div className="hy-opt-n">{opt.notes}</div>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="hy-stop-links">
+        <a
+          href={gmapsSearch(stop.gmaps || stop.title)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <IconPin size={12} /> Google Maps
+        </a>
+        <a
+          href={wazeSearch(stop.waze || stop.title)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <IconNavArrow size={12} /> Waze
+        </a>
+      </div>
+    </Reorder.Item>
   );
 };
 

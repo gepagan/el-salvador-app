@@ -180,3 +180,72 @@ export function getTripStatus(nowMs = Date.now()): TripStatus {
 export function pluralize(count: number, singular: string, plural = `${singular}s`): string {
   return `${count} ${count === 1 ? singular : plural}`;
 }
+
+/**
+ * Parse a stop's time string (e.g., "09:00 AM", "9 AM", "2:30 PM – 4 PM", "14:30", "Morning", "Evening")
+ * into minutes from midnight so newly added stops auto-slot chronologically.
+ * Returns null for "Flexible" or unrecognized free-text strings.
+ */
+export function parseStopTimeToMinutes(raw: string | undefined): number | null {
+  if (!raw) return null;
+  const s = raw.trim().toLowerCase();
+  if (!s || s === 'flexible') return null;
+
+  // Match first 12h clock time like "9:00 am", "9am", "02:30 pm"
+  const m12 = s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
+  if (m12) {
+    let hr = parseInt(m12[1], 10);
+    const min = m12[2] ? parseInt(m12[2], 10) : 0;
+    const ap = m12[3];
+    if (hr >= 1 && hr <= 12 && min >= 0 && min < 60) {
+      if (ap === 'am' && hr === 12) hr = 0;
+      if (ap === 'pm' && hr !== 12) hr += 12;
+      return hr * 60 + min;
+    }
+  }
+
+  // Match 24h clock time like "09:00", "14:30"
+  const m24 = s.match(/\b(\d{1,2}):(\d{2})\b/);
+  if (m24) {
+    const hr = parseInt(m24[1], 10);
+    const min = parseInt(m24[2], 10);
+    if (hr >= 0 && hr <= 23 && min >= 0 && min < 60) {
+      return hr * 60 + min;
+    }
+  }
+
+  // Natural time-of-day keywords
+  if (s.includes('early morning') || s.includes('dawn') || s.includes('sunrise')) return 6 * 60 + 30;
+  if (s.includes('morning') || s.includes('breakfast')) return 9 * 60;
+  if (s.includes('noon') || s.includes('midday') || s.includes('lunch')) return 12 * 60 + 30;
+  if (s.includes('afternoon')) return 15 * 60;
+  if (s.includes('sunset') || s.includes('golden')) return 17 * 60 + 30;
+  if (s.includes('evening') || s.includes('dinner')) return 19 * 60;
+  if (s.includes('night') || s.includes('late')) return 21 * 60;
+
+  return null;
+}
+
+/**
+ * Insert a stop into an existing list at its chronological position based on start time,
+ * preserving the relative order of all other stops (including any manual drag reordering).
+ */
+export function insertStopChronologically<T extends { time?: string }>(
+  existing: T[],
+  newStop: T
+): T[] {
+  const newMins = parseStopTimeToMinutes(newStop.time);
+  if (newMins === null) return [...existing, newStop];
+
+  let insertAt = existing.length;
+  for (let i = 0; i < existing.length; i++) {
+    const curMins = parseStopTimeToMinutes(existing[i].time);
+    if (curMins !== null && newMins < curMins) {
+      insertAt = i;
+      break;
+    }
+  }
+  const next = [...existing];
+  next.splice(insertAt, 0, newStop);
+  return next;
+}
